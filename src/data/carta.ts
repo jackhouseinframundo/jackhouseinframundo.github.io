@@ -5,8 +5,14 @@ import { leerCarta } from '../lib/carta-md';
 
 export { precio, type Plato, type Seccion, type Grupo } from '../lib/carta-md';
 
+/** Fotos opcionales de productos de la carta: cualquier imagen dentro de src/assets/carta/ */
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/carta/*.{webp,jpg,jpeg,png,avif}', { eager: true });
+const archivo = (ruta: string) => ruta.split('/').pop()!;
+export const imagenesCarta = Object.keys(fotos).map(archivo);
+export const imagenCarta = (nombre: string) => Object.entries(fotos).find(([ruta]) => archivo(ruta) === nombre)?.[1].default;
+
 /** Grupos de la carta en orden («# Cocina», «# Barra»…). */
-export const gruposCarta = leerCarta(texto, 'contenido/carta.md');
+export const gruposCarta = leerCarta(texto, 'contenido/carta.md', imagenesCarta);
 
 /** Todas las secciones de todos los grupos, en orden. */
 export const todasLasSecciones = gruposCarta.flatMap((g) => g.secciones);

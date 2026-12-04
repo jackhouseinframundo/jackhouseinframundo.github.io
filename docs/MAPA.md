@@ -37,6 +37,7 @@ web/
 │   ├── assets/               🖼️ IMÁGENES (el sitio las optimiza solas)
 │   │   ├── fotos/                Fotos del antro, platos, tragos y gente
 │   │   ├── afiches/              Afiches de eventos (se usan desde eventos.md)
+│   │   ├── carta/                Fotos opcionales de productos (se usan desde carta.md / transilvania.md)
 │   │   └── marcas/               Logos: escudo de Jack House, Transilvania, Vampírica…
 │   ├── pages/                📄 UNA PÁGINA POR ARCHIVO (y sus textos fijos)
 │   │   ├── index.astro           Inicio
@@ -151,7 +152,7 @@ Archivo: **`src/pages/index.astro`**. Las secciones van en este orden de arriba 
 
 | | Qué | Dónde se cambia |
 |---|---|---|
-| 📝 | «La Cocina de Lecter», «Gore & Goth Kitchen · comida para rockstars», párrafo de cocción lenta | `index.astro` |
+| 📝 | «La Cocina de Lecter», «Gore & Goth Kitchen», párrafo de cocción lenta | `index.astro` |
 | 📝 | **4 platos firma**: nombre, porción y precio | Se leen solos de `contenido/carta.md`. Qué platos se muestran: lista `firmas` en `index.astro` |
 | 🖼️ | Costillas del diablo | `src/assets/fotos/plato-costillas.webp` (se encuadra hacia abajo: `pos: '50% 88%'`) |
 | 🖼️ | Solomito antro | `src/assets/fotos/plato-solomito.webp` |
@@ -235,7 +236,7 @@ Archivo: **`src/pages/carta.astro`** · Dirección: `/carta/`
 | | Qué | Dónde se cambia |
 |---|---|---|
 | 🖼️ | Foto de fondo de la portada (solomito, muy oscurecida) | `src/assets/fotos/plato-solomito.webp` |
-| 📝 | «Jack House · by La Cocina de Lecter», «La Carta», «Gore & Goth Kitchen · Cocción lenta · Comida para rockstars» | `carta.astro` |
+| 📝 | «Jack House · by La Cocina de Lecter», «La Carta», «Gore & Goth Kitchen · Cocción lenta» | `carta.astro` |
 | 📝 | Índice pegajoso de categorías (se queda arriba al bajar y marca dónde estás) | Sale solo de las secciones `##` de `contenido/carta.md` |
 | 📝 | Grupos «Cocina» y «Barra», con su alambre de púas | Líneas `# Cocina` y `# Barra` de `contenido/carta.md` |
 | 📝 | Cada sección: número romano (automático), título, lema, intro, platos | `contenido/carta.md` (guía: [CARTA.md](CARTA.md)) |
@@ -253,6 +254,8 @@ Archivo: **`src/pages/carta.astro`** · Dirección: `/carta/`
   └──────────────────────────────────────────────┘
   Incluye acompañante                                               ← nota:
 ```
+
+Con `imagen:` (opcional), el plato lleva una foto cuadrada pequeña a la izquierda, completa y sin recortes (por ejemplo, el empaque de una marca de café). Las fotos van en `src/assets/carta/`.
 
 La pieza que dibuja cada sección es `src/components/SeccionCarta.astro` (la comparten la carta y Transilvania).
 

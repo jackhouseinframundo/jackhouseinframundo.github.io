@@ -108,7 +108,7 @@ Regla: gótica solo para lo grande y lo corto. Nunca para párrafos. No le ponga
 
 ### Frases que son de ellos (no reescribir sin preguntarles)
 
-«Antro cultural · Cultura oscura · Alternativa · Emergente» · «Somos el refugio de la resistencia, un lugar donde la oscuridad no discrimina» · «Aquí la oscuridad es hogar» · «Acepta las reglas del inframundo y serás bien atendido en el infierno» · las 4 reglas de «Antes de venir» · los 7 títulos del manifiesto · «Gore & Goth Kitchen» · «Comida para rockstars» · «Coctelería sádica» · «Música letal» · «Bohemian & Heavy» · «Calle Muerta» · «Calle de la Buena Mesa» · «Bebidas dignas del antro más polémico de la ciudad» · la descripción de la Vampírica · los nombres y descripciones de la carta · «Las brujas no arden. Los malditos sí.» (afiche).
+«Antro cultural · Cultura oscura · Alternativa · Emergente» · «Somos el refugio de la resistencia, un lugar donde la oscuridad no discrimina» · «Aquí la oscuridad es hogar» · «Acepta las reglas del inframundo y serás bien atendido en el infierno» · las 4 reglas de «Antes de venir» · los 7 títulos del manifiesto · «Gore & Goth Kitchen» · «Coctelería sádica» · «Música letal» · «Bohemian & Heavy» · «Calle Muerta» · «Calle de la Buena Mesa» · «Bebidas dignas del antro más polémico de la ciudad» · la descripción de la Vampírica · los nombres y descripciones de la carta · «Las brujas no arden. Los malditos sí.» (afiche).
 
 Otras frases suyas que se pueden usar: «Preparamos platos para almas más oscuras», «Del infierno de Dante aprendimos que hay que arder», «Solo por reserva», «vampiricotropical».
 

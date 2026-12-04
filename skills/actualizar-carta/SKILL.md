@@ -27,7 +27,10 @@ porción: Entre 300 y 350 gr          (opcional)
 Descripción en texto libre.          (cualquier línea que no sea otra cosa)
 + Adición — $6.000                   (opcional, varias)
 nota: Texto de la nota               (opcional, varias)
+imagen: archivo.webp                 (opcional; foto en src/assets/carta/)
 ```
+
+**Fotos de producto:** para poner una, guarda la imagen cuadrada (unos 600 × 600 px, WebP, menos de 150 KB) en `src/assets/carta/` y agrega `imagen: archivo.webp` debajo del plato. Para convertirla: `node -e "require('sharp')(process.argv[1]).rotate().resize(600,600,{fit:'contain',background:'#fff'}).webp({quality:82}).toFile(process.argv[2])" ORIGEN.jpg src/assets/carta/nombre.webp`. Si el archivo no existe, el build falla y muestra la lista de las fotos disponibles.
 
 ## Pasos
 

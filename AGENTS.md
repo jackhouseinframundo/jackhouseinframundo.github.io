@@ -33,7 +33,7 @@ Requiere Node ≥ 22.23.4.
 | Páginas y sus textos fijos | `src/pages/` | `index.astro`, `carta.astro`, `transilvania.astro`, `404.astro` |
 | Componentes | `src/components/` | Encabezado, Pie, PuertaEdad, Horario, Brasas, Ornamento, SeccionCarta |
 | Estilos globales y tokens | `src/styles/global.css` | |
-| Imágenes | `src/assets/{fotos,afiches,marcas}` | Siempre con `<Image>` de `astro:assets`. |
+| Imágenes | `src/assets/{fotos,afiches,marcas,carta}` | Siempre con `<Image>` de `astro:assets`. `carta/` = fotos opcionales de productos, referenciadas con `imagen:` en `contenido/*.md`. |
 | Publicación | `.github/workflows/deploy.yml` | `SITE_URL` y `BASE_PATH` se calculan del nombre del repo. |
 
 **Mapa detallado, sección por sección:** `docs/MAPA.md`. Imágenes y tamaños: `docs/IMAGENES.md`. Diseño y voz: `docs/DISENO.md`.

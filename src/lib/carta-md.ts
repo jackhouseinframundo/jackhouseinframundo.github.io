@@ -13,6 +13,8 @@ export type Plato = {
   notas?: string[];
   extras?: { nombre: string; precio: number }[];
   destacado?: boolean;
+  /** Nombre de archivo de una foto en src/assets/carta/ (p. ej. el empaque de una marca de café) */
+  imagen?: string;
 };
 
 export type Seccion = {
@@ -35,7 +37,10 @@ const aNumero = (texto: string) => Number(texto.replace(/[^\d]/g, ''));
 const sinTildes = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const crearId = (titulo: string) => sinTildes(titulo).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export function leerCarta(texto: string, archivo: string): Grupo[] {
+/**
+ * @param imagenes Archivos disponibles en src/assets/carta/. Si se pasa, cada «imagen:» se valida contra esta lista.
+ */
+export function leerCarta(texto: string, archivo: string, imagenes?: string[]): Grupo[] {
   // Quita los comentarios <!-- --> pero conserva los saltos de línea para que los números de línea cuadren.
   const limpio = texto.replace(/<!--[\s\S]*?-->/g, (c) => '\n'.repeat(c.split('\n').length - 1));
   const lineas = limpio.split(/\r?\n/);
@@ -112,6 +117,13 @@ export function leerCarta(texto: string, archivo: string): Grupo[] {
     const clave = kv ? sinTildes(kv[1]) : '';
     if (kv && ['lema', 'intro', 'pie'].includes(clave) && seccion && !plato) {
       seccion[clave as 'lema' | 'intro' | 'pie'] = kv[2].trim();
+      return;
+    }
+    if (kv && plato && (clave === 'imagen' || clave === 'foto')) {
+      const nombre = kv[2].trim();
+      if (imagenes && !imagenes.includes(nombre))
+        error(n, `No encuentro la imagen «${nombre}» en src/assets/carta/. Las que hay: ${imagenes.join(', ') || '(ninguna)'}.`);
+      plato.imagen = nombre;
       return;
     }
     if (kv && plato && (clave === 'porcion' || clave === 'nota' || clave === 'notas')) {

@@ -1,6 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Ornamento from './Ornamento.astro';
-import { precio, type Seccion } from '../data/carta';
+import { precio, imagenCarta, type Seccion } from '../data/carta';
 
 interface Props {
   seccion: Seccion;
@@ -21,7 +22,13 @@ const { seccion, numero } = Astro.props;
   <ul class="platos">
     {
       seccion.platos.map((p) => (
-        <li class:list={['plato', { destacado: p.destacado }]}>
+        <li class:list={['plato', { destacado: p.destacado, 'con-imagen': p.imagen }]}>
+          {p.imagen && (
+            <div class="foto">
+              <Image src={imagenCarta(p.imagen)!} alt={p.nombre} widths={[120, 240]} sizes="6rem" />
+            </div>
+          )}
+          <div class="cuerpo">
           <div class="fila">
             <h3 class="nombre">
               {p.destacado && <Ornamento tipo="cruz" class="cruz" />}
@@ -52,6 +59,7 @@ const { seccion, numero } = Astro.props;
               ))}
             </p>
           )}
+          </div>
         </li>
       ))
     }
@@ -99,6 +107,30 @@ const { seccion, numero } = Astro.props;
   .plato {
     padding: 1.4rem 0;
     border-bottom: 1px solid var(--linea, rgb(241 230 210 / 0.09));
+  }
+  /* Plato con foto (opcional): la foto a la izquierda, completa, sin recortes */
+  .plato.con-imagen {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1.1rem;
+    align-items: start;
+  }
+  .foto {
+    aspect-ratio: 1;
+    padding: 0.35rem;
+    background: var(--fondo-foto, rgb(241 230 210 / 0.05));
+    border: 1px solid var(--linea, rgb(241 230 210 / 0.12));
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  @media (max-width: 480px) {
+    .plato.con-imagen {
+      grid-template-columns: 4.5rem 1fr;
+      gap: 0.85rem;
+    }
   }
   .fila {
     display: flex;

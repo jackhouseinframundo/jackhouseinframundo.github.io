@@ -17,6 +17,7 @@
     (cualquier otra línea)            → la descripción del plato
     + Salsa extra — $6.000            → adición con su precio
     nota: Contiene maní               → nota en cursiva (puedes poner varias)
+    imagen: tierra-magica.webp        → foto del producto (opcional), guardada en src/assets/carta/
 
   Guía completa con ejemplos: docs/CARTA.md
 -->

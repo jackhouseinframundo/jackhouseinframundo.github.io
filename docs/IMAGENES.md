@@ -81,6 +81,12 @@ Las fotos de gente se ven algo desaturadas y con más contraste; al pasar el mou
 
 Logos con fondo **negro o transparente**: la caja es negra.
 
+### Fotos de productos en la carta (opcionales)
+
+| Archivo | Dónde sale | Proporción | Tamaño recomendado | Notas |
+|---|---|---|---|---|
+| `src/assets/carta/*.webp` | A la izquierda de un plato o producto, en `/carta/` o `/transilvania/` (96 px; 72 px en celular) | **Cuadrado** (la foto se muestra completa, sin recortes) | **600 × 600**, < 150 KB | Se activa con la línea `imagen: archivo.webp` debajo del plato en `contenido/*.md` (ver [CARTA.md](CARTA.md#poner-foto-a-un-producto)). Recuadro blanco en Transilvania; usa fotos de empaque sobre **fondo blanco**. Hoy no hay ninguna. |
+
 ### Fotos de reserva (no se usan hoy)
 
 Están en `src/assets/fotos/` listas para cuando se quiera cambiar algo: `interior-barra.webp`, `plato-huevos.webp`, `trago-bulldog.webp`, `trago-vino.webp`.
