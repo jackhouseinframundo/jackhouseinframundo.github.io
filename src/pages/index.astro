@@ -68,7 +68,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     </div>
 
     <a class="descender" href="#antro">
-      <span class="cap">Baje pues</span>
+      <span class="cap">Desciende</span>
       <span class="flecha" aria-hidden="true"></span>
     </a>
   </section>
@@ -81,10 +81,10 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <h2 id="t-antro" class="gotica titulo revelar">El Antro</h2>
         <p class="grande revelar">Somos el refugio de la resistencia, un lugar donde la oscuridad no discrimina.</p>
         <p class="revelar">
-          Desde {sitio.desde} estamos en la Calle de la Buena Mesa, en Envigado, recibiendo a los que no encajan en otro lado.
-          Aquí se come rico, se toma raro, la música suena duro y la cerveza la hacemos nosotros. ¿Que es raro? Pues sí. Por eso vienen.
+          Desde {sitio.desde}, en la Calle de la Buena Mesa, esta puerta se abre para quienes nacieron de noche.
+          Aquí la oscuridad no se explica ni se disfraza: te recibe, te sienta a su mesa y te acoge en un abrazo.
         </p>
-        <p class="revelar">Velas, cadenas y vampiros colgados en la pared. Póngase cómodo, que aquí la oscuridad es hogar.</p>
+        <p class="revelar">Trae lo que cargas por dentro; aquí no pesa. Esta casa lleva años ardiendo y nunca se ha consumido.</p>
         <ul class="sellos revelar">
           <li><span class="gotica">Cocina</span><span class="cap">de cocción lenta</span></li>
           <li><span class="gotica">Barra</span><span class="cap">coctelería sádica</span></li>
@@ -109,7 +109,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <h2 id="t-cocina" class="gotica titulo revelar">La Cocina de Lecter</h2>
         <p class="cap sub revelar">Gore & Goth Kitchen · comida para rockstars</p>
         <Ornamento tipo="divisor" />
-        <p class="intro revelar">Costillas de 14 a 16 horas, codillo de 12 a 14, salsas a base de bourbon y madera de Jack N°7. Así que no se afane: aquí nada sale rápido, pero todo sale bueno.</p>
+        <p class="intro revelar">Costillas que pasan de 14 a 16 horas en el fuego, codillo de 12 a 14, salsas de bourbon y madera de Jack N°7. Aquí la carne se rinde despacio.</p>
       </header>
 
       <ul class="firmas">
@@ -184,7 +184,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       <header class="cabeza-centro">
         <p class="cap numero revelar">Círculo IV</p>
         <h2 id="t-rituales" class="gotica titulo revelar">Rituales</h2>
-        <p class="cap sub revelar">Pa’ que después no diga que nadie le avisó</p>
+        <p class="cap sub revelar">Noches que no se olvidan, aunque lo intentes</p>
         <Ornamento tipo="divisor" />
       </header>
 
@@ -209,12 +209,12 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
                   </li>
                 ))}
               </ul>
-              <a class="boton" href={reservarHref} target="_blank" rel="noopener">Apartar mesa</a>
+              <a class="boton" href={reservarHref} target="_blank" rel="noopener">Reserva tu lugar</a>
             </div>
           </article>
         ))
       }
-      <p class="sin-eventos revelar" data-sin-eventos hidden>Por ahora no hay nada anunciado. Pille el Instagram, que allá avisamos primero: <a href={sitio.instagram} target="_blank" rel="noopener">@jackhouseinframundo</a>.</p>
+      <p class="sin-eventos revelar" data-sin-eventos hidden>El próximo ritual aún no tiene fecha. Se anuncia primero en <a href={sitio.instagram} target="_blank" rel="noopener">@jackhouseinframundo</a>.</p>
 
       <div class="almas" aria-label="Las almas del antro">
         <figure class="revelar"><Image src={genteBarra} alt="Mujer gótica sentada en la barra" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
@@ -231,7 +231,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       <header class="cabeza-centro">
         <p class="cap numero revelar">Círculo V</p>
         <h2 id="t-reglas" class="gotica titulo revelar">Antes de venir</h2>
-        <p class="cap sub revelar">Léalo antes, no nos haga repetirlo</p>
+        <p class="cap sub revelar">Léelo antes de cruzar la puerta</p>
       </header>
       <ol class="lista-reglas">
         {
@@ -269,7 +269,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
           ))
         }
       </ul>
-      <p class="cierre gotica revelar">Aquí cabe todo el mundo, menos el que viene a joder.<br />Aquí la oscuridad es hogar.</p>
+      <p class="cierre gotica revelar">Entra como eres: la noche te acoge en un abrazo.<br />Aquí la oscuridad es hogar.</p>
     </div>
   </section>
 
@@ -309,7 +309,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <p class="cap numero revelar">El fondo</p>
         <h2 id="t-visitanos" class="gotica titulo revelar">Visítanos</h2>
         <p class="grande revelar">{sitio.ubicacion}</p>
-        <p class="revelar">Bien pueda, venga. Eso sí, reserve primero, que las mesas se llenan y aquí no hacemos milagros.</p>
+        <p class="revelar">La puerta está en la Calle Muerta. Las mesas se llenan pronto: reserva antes de descender.</p>
         <div class="acciones revelar">
           <a class="boton" href={reservarHref} target="_blank" rel="noopener">Reservar</a>
           <a class="boton boton--fantasma" href={sitio.mapa} target="_blank" rel="noopener">Cómo llegar</a>
