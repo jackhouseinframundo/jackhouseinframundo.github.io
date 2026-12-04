@@ -23,9 +23,12 @@ jobs:
         with:
           node-version: 22
         env:
+          # Se calcula del nombre de la organización y del repo:
+          #   repo "<org>.github.io"  → https://<org>.github.io/
+          #   cualquier otro nombre   → https://<org>.github.io/<repo>/
           # Con dominio propio: SITE_URL=https://tudominio.com y BASE_PATH=/
-          SITE_URL: https://ninomuertocompany.github.io
-          BASE_PATH: /jackhouse.github.io
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: ${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}', github.event.repository.name) }}
 
   publicar:
     needs: construir
