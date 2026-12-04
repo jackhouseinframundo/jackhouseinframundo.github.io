@@ -6,7 +6,7 @@ Sitio web de Jack House (Envigado, Antioquia). Hecho con [Astro](https://astro.b
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321/jackhouse.github.io/
+npm run dev      # http://localhost:4321/
 npm run build    # genera dist/
 ```
 
