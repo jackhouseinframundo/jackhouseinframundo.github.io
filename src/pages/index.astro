@@ -55,12 +55,12 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     <Brasas densidad={90} />
 
     <div class="hero-contenido contenedor">
-      <p class="cap kicker entrada">Antro cultural · cultura oscura · alternativa · emergente</p>
+      <p class="cap kicker entrada">Envigado · desde {sitio.desde}</p>
       <h1 id="hero-titulo" class="sr-only">Jack House — Antro Cultural Inframundo, Envigado</h1>
       <div class="escudo entrada" style="--retraso:.15s">
         <Image src={escudo} alt="Escudo de Jack House: una casa victoriana en llamas" widths={[360, 560, 800]} sizes="(max-width: 600px) 70vw, 26rem" loading="eager" />
       </div>
-      <p class="gotica lema entrada" style="--retraso:.35s">{sitio.lema}</p>
+      <ul class="gotica conceptos entrada" style="--retraso:.35s">{[0, 2].map((i) => <li><span>{sitio.conceptos[i]}</span><span>{sitio.conceptos[i + 1]}</span></li>)}</ul>
       <div class="acciones entrada" style="--retraso:.5s">
         <a class="boton" href={url('carta/')}>Ver la carta</a>
         <a class="boton boton--fantasma" href={reservarHref} target="_blank" rel="noopener">Reservar</a>
@@ -144,6 +144,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       <div class="texto">
         <p class="cap numero revelar">Círculo III</p>
         <h2 id="t-barra" class="gotica titulo revelar">La Barra</h2>
+        <p class="cap sub-barra revelar">Coctelería sádica · Música letal</p>
         <p class="grande revelar">Bebidas dignas del antro más polémico de la ciudad.</p>
         <ul class="tragos revelar">
           {
@@ -398,10 +399,27 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       filter: drop-shadow(0 0 48px rgb(242 98 27 / 0.65)) drop-shadow(0 20px 40px rgb(0 0 0 / 0.8));
     }
   }
-  .lema {
-    font-size: clamp(1.9rem, 5.5vw, 3.4rem);
+  .conceptos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.1em;
+    font-size: clamp(1.45rem, 3.6vw, 2.3rem);
+    line-height: 1.2;
     color: var(--hueso);
     text-shadow: 0 0 24px rgb(192 20 31 / 0.7);
+  }
+  .conceptos li {
+    white-space: nowrap;
+  }
+  .conceptos span + span::before {
+    content: '✦';
+    margin-inline: 0.55em;
+    font-size: 0.45em;
+    vertical-align: 0.35em;
+    color: var(--sangre-viva);
   }
   .acciones {
     display: flex;
@@ -460,6 +478,11 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     color: #d1c4ae;
     margin-bottom: 1rem;
     max-width: 36rem;
+  }
+  .texto > p.sub-barra {
+    color: var(--sangre-viva);
+    font-size: 0.7rem;
+    margin: 0.75rem 0 1.25rem;
   }
   .cabeza-centro {
     text-align: center;

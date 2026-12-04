@@ -3,7 +3,7 @@
 export const sitio = {
   nombre: 'Jack House',
   nombreLargo: 'Jack House — Antro Cultural Inframundo',
-  lema: 'Buena comida para malas ideas',
+  conceptos: ['Antro cultural', 'Cultura oscura', 'Alternativa', 'Emergente'],
   descripcion:
     'Antro cultural en Envigado: cocina de cocción lenta by La Cocina de Lecter, coctelería sádica, cerveza Vampírica Bitch y música pesada. Cultura oscura, alternativa y emergente desde 2018.',
   desde: 2018,
