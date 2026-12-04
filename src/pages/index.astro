@@ -341,11 +341,12 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   .hero {
     position: relative;
     min-height: 100svh;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     overflow: hidden;
     isolation: isolate;
-    padding-block: calc(var(--header) + 2rem) 6rem;
+    padding-block: calc(var(--header) + 2rem) 1.5rem;
   }
   .hero-fondo {
     position: absolute;
@@ -376,6 +377,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   }
   .hero-contenido {
     position: relative;
+    margin-block: auto;
     text-align: center;
     display: grid;
     justify-items: center;
@@ -428,10 +430,8 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     justify-content: center;
   }
   .descender {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 50%;
-    translate: -50% 0;
+    position: relative;
+    margin-top: clamp(2.5rem, 6svh, 4rem);
     display: grid;
     justify-items: center;
     gap: 0.6rem;
