@@ -42,11 +42,13 @@ Se instalan con el proyecto (paquetes Fontsource), así que no dependen de Googl
 
 | Variable | Letra | Uso |
 |---|---|---|
-| `--f-gotica` (clase `.gotica`) | **UnifrakturCook** 700 | Títulos, nombre de la marca, conceptos, nombres de eventos |
+| `--f-gotica` (clase `.gotica`) | **Manufacturing Consent** (un solo grosor) | Títulos, nombre de la marca, conceptos, nombres de eventos. Es una gótica textura de la familia *Old English*: la misma letra de sus afiches y publicaciones (J afilada, k con asta alta). Gratuita (licencia OFL). |
 | `--f-cap` (clase `.cap`) | **Cinzel** 400/600, en MAYÚSCULAS espaciadas | Etiquetas, menú, botones, nombres de platos, precios |
 | `--f-texto` | **Cormorant Garamond** (variable) | Texto corrido, descripciones, frases en cursiva |
 
-Regla: gótica solo para lo grande y lo corto. Nunca para párrafos.
+Regla: gótica solo para lo grande y lo corto. Nunca para párrafos. No le pongas negrita: la fuente tiene un solo grosor y la negrita falsa la deforma (`font-synthesis: none`).
+
+> En sus piezas gráficas usan *Old English Text MT*, que viene con Microsoft Office pero no se puede usar en la web (licencia). *Manufacturing Consent* es su equivalente libre y casi idéntico. Antes se usaba UnifrakturCook, una fraktur más redonda que no se parecía a su marca.
 
 ## Piezas
 

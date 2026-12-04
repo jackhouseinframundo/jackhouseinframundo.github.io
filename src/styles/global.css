@@ -1,4 +1,4 @@
-@import '@fontsource/unifrakturcook/700.css';
+@import '@fontsource/manufacturing-consent/400.css';
 @import '@fontsource/cinzel/400.css';
 @import '@fontsource/cinzel/600.css';
 @import '@fontsource-variable/cormorant-garamond';
@@ -20,7 +20,7 @@
   --violeta-noche: #1a0c2b;
   --magenta: #ff3d7f;
 
-  --f-gotica: 'UnifrakturCook', 'Old English Text MT', serif;
+  --f-gotica: 'Manufacturing Consent', 'Old English Text MT', serif;
   --f-cap: 'Cinzel', 'Trajan Pro', serif;
   --f-texto: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
 
@@ -123,7 +123,8 @@ p {
 
 .gotica {
   font-family: var(--f-gotica);
-  font-weight: 700;
+  font-weight: 400;
+  font-synthesis: none; /* la fuente tiene un solo grosor: sin negrita falsa */
   letter-spacing: 0.01em;
 }
 

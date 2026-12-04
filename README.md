@@ -75,7 +75,7 @@ Al hacer `git push` a `main`, se publica solo. Más detalles en [docs/PUBLICAR.m
 
 ## Cómo está hecho
 
-[Astro](https://astro.build) genera páginas estáticas, sin servidor ni base de datos: rápidas, seguras y gratis de alojar en GitHub Pages. Las fotos se optimizan solas al publicar. Las letras son UnifrakturCook, Cinzel y Cormorant Garamond.
+[Astro](https://astro.build) genera páginas estáticas, sin servidor ni base de datos: rápidas, seguras y gratis de alojar en GitHub Pages. Las fotos se optimizan solas al publicar. Las letras son Manufacturing Consent (la gótica de su marca), Cinzel y Cormorant Garamond.
 
 ```
 contenido/   ← carta, Transilvania y eventos (lo que más se edita)
