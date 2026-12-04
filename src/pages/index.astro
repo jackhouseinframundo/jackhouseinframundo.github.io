@@ -68,7 +68,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     </div>
 
     <a class="descender" href="#antro">
-      <span class="cap">Desciende</span>
+      <span class="cap">Baje pues</span>
       <span class="flecha" aria-hidden="true"></span>
     </a>
   </section>
@@ -81,10 +81,10 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <h2 id="t-antro" class="gotica titulo revelar">El Antro</h2>
         <p class="grande revelar">Somos el refugio de la resistencia, un lugar donde la oscuridad no discrimina.</p>
         <p class="revelar">
-          Desde {sitio.desde}, en la Calle de la Buena Mesa de Envigado, Jack House es casa para la cultura oscura, alternativa y emergente.
-          Platos para almas más oscuras, música bohemia y pesada, coctelería sádica y una cerveza propia que nace en el inframundo.
+          Desde {sitio.desde} estamos en la Calle de la Buena Mesa, en Envigado, recibiendo a los que no encajan en otro lado.
+          Aquí se come rico, se toma raro, la música suena duro y la cerveza la hacemos nosotros. ¿Que es raro? Pues sí. Por eso vienen.
         </p>
-        <p class="revelar">Velas, cadenas, retratos de vampiros y Black Sabbath en las paredes. Aquí la oscuridad es hogar.</p>
+        <p class="revelar">Velas, cadenas y vampiros colgados en la pared. Póngase cómodo, que aquí la oscuridad es hogar.</p>
         <ul class="sellos revelar">
           <li><span class="gotica">Cocina</span><span class="cap">de cocción lenta</span></li>
           <li><span class="gotica">Barra</span><span class="cap">coctelería sádica</span></li>
@@ -109,7 +109,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <h2 id="t-cocina" class="gotica titulo revelar">La Cocina de Lecter</h2>
         <p class="cap sub revelar">Gore & Goth Kitchen · comida para rockstars</p>
         <Ornamento tipo="divisor" />
-        <p class="intro revelar">Costillas de 14 a 16 horas, codillo de 12 a 14, salsas a base de bourbon y madera de Jack N°7. Cocción lenta: aquí nada sale rápido.</p>
+        <p class="intro revelar">Costillas de 14 a 16 horas, codillo de 12 a 14, salsas a base de bourbon y madera de Jack N°7. Así que no se afane: aquí nada sale rápido, pero todo sale bueno.</p>
       </header>
 
       <ul class="firmas">
@@ -184,7 +184,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       <header class="cabeza-centro">
         <p class="cap numero revelar">Círculo IV</p>
         <h2 id="t-rituales" class="gotica titulo revelar">Rituales</h2>
-        <p class="cap sub revelar">Bandas en vivo · cine · noches temáticas</p>
+        <p class="cap sub revelar">Pa’ que después no diga que nadie le avisó</p>
         <Ornamento tipo="divisor" />
       </header>
 
@@ -209,12 +209,12 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
                   </li>
                 ))}
               </ul>
-              <a class="boton" href={reservarHref} target="_blank" rel="noopener">Asegura tu lugar</a>
+              <a class="boton" href={reservarHref} target="_blank" rel="noopener">Apartar mesa</a>
             </div>
           </article>
         ))
       }
-      <p class="sin-eventos revelar" data-sin-eventos hidden>Los próximos rituales se anuncian en <a href={sitio.instagram} target="_blank" rel="noopener">@jackhouseinframundo</a>.</p>
+      <p class="sin-eventos revelar" data-sin-eventos hidden>Por ahora no hay nada anunciado. Pille el Instagram, que allá avisamos primero: <a href={sitio.instagram} target="_blank" rel="noopener">@jackhouseinframundo</a>.</p>
 
       <div class="almas" aria-label="Las almas del antro">
         <figure class="revelar"><Image src={genteBarra} alt="Mujer gótica sentada en la barra" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
@@ -231,7 +231,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       <header class="cabeza-centro">
         <p class="cap numero revelar">Círculo V</p>
         <h2 id="t-reglas" class="gotica titulo revelar">Antes de venir</h2>
-        <p class="cap sub revelar">Infórmate antes de bajar</p>
+        <p class="cap sub revelar">Léalo antes, no nos haga repetirlo</p>
       </header>
       <ol class="lista-reglas">
         {
@@ -269,7 +269,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
           ))
         }
       </ul>
-      <p class="cierre gotica revelar">En el inframundo no hay espacio para la indiferencia.<br />Aquí la oscuridad es hogar.</p>
+      <p class="cierre gotica revelar">Aquí cabe todo el mundo, menos el que viene a joder.<br />Aquí la oscuridad es hogar.</p>
     </div>
   </section>
 
@@ -309,7 +309,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <p class="cap numero revelar">El fondo</p>
         <h2 id="t-visitanos" class="gotica titulo revelar">Visítanos</h2>
         <p class="grande revelar">{sitio.ubicacion}</p>
-        <p class="revelar">En la Calle Muerta te esperamos. Las mesas se llenan: reserva antes de bajar.</p>
+        <p class="revelar">Bien pueda, venga. Eso sí, reserve primero, que las mesas se llenan y aquí no hacemos milagros.</p>
         <div class="acciones revelar">
           <a class="boton" href={reservarHref} target="_blank" rel="noopener">Reservar</a>
           <a class="boton boton--fantasma" href={sitio.mapa} target="_blank" rel="noopener">Cómo llegar</a>

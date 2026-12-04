@@ -39,13 +39,13 @@ export const reglas = [
 ];
 
 export const manifiesto = [
-  { t: 'Propalestina', d: 'Contra toda ocupación, contra el silencio cómplice.' },
-  { t: 'Pro diversidad sexual', d: 'El inframundo abraza todos los cuerpos y deseos.' },
-  { t: 'No al racismo', d: 'Ninguna piel sobra en esta tierra de fuego.' },
-  { t: 'No a la xenofobia', d: 'El que cruza puertas y fronteras merece un asiento en el infierno, no una cadena.' },
-  { t: 'No al machismo', d: 'Aquí no se celebran verdugos.' },
-  { t: 'Sí al arte y la libertad', d: 'Cada grito, cada trago, cada baile es un manifiesto.' },
-  { t: 'Sí a los animales', d: 'Un antro que también alimenta a quienes no tienen voz.' },
+  { t: 'Propalestina', d: 'Y lo decimos duro, sin pena.' },
+  { t: 'Pro diversidad sexual', d: 'Venga como sea y con quien quiera. Al que le moleste, la puerta es bien ancha.' },
+  { t: 'No al racismo', d: 'Aquí nadie le mira el color a nadie. Bueno, solo al vino.' },
+  { t: 'No a la xenofobia', d: 'Venga de donde venga, aquí tiene mesa.' },
+  { t: 'No al machismo', d: 'El que se ponga faltón con alguien, se va. Así de sencillo.' },
+  { t: 'Sí al arte y la libertad', d: 'Pinte, toque, grite, baile. Pa’ eso está el antro.' },
+  { t: 'Sí a los animales', d: 'Los de cuatro patas también son de la casa.' },
 ];
 
 export type Evento = { titulo: string; fecha: string; lema?: string; detalle: string[]; afiche?: string };
@@ -65,7 +65,7 @@ export const dominios = [
     id: 'transilvania',
     nombre: 'Café Transilvania',
     rol: 'Coffee shop',
-    texto: 'Café de especialidad, sándwiches, panadería y aromáticas para los que despiertan al caer la tarde.',
+    texto: 'El cafecito del antro: tinto, cafés especiales, sánduches y pan, pa’ los que se levantan cuando ya está oscureciendo.',
     href: 'transilvania/',
     interno: true,
     logo: 'transilvania',
@@ -82,7 +82,7 @@ export const dominios = [
     id: 'jason',
     nombre: 'Jason Myers',
     rol: 'Clothing',
-    texto: 'Ropa oscura nacida en Envigado: diseños propios, algodón de alto gramaje, serigrafía y envíos a todo el país.',
+    texto: 'Ropa oscura hecha en Envigado, pa’ que el inframundo se le note también en la calle.',
     href: 'https://www.instagram.com/jason.myers666/',
     logo: 'jason-myers',
   },
@@ -90,7 +90,7 @@ export const dominios = [
     id: 'nino',
     nombre: 'Niño Muerto Company',
     rol: 'Estudio creativo',
-    texto: 'Branding, marketing, fotografía, diseño, gastronomía y proyectos culturales. Creamos universos alrededor de las marcas.',
+    texto: 'Branding, foto, diseño y proyectos culturales. Le inventan el universo a las marcas, empezando por esta.',
     href: 'https://www.instagram.com/ninomuertoco/',
     logo: 'nino-muerto',
   },
