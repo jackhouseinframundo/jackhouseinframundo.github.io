@@ -1,7 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Ornamento from './Ornamento.astro';
+import ImagenNoDisponible from './ImagenNoDisponible.astro';
 import { precio, imagenCarta, type Seccion } from '../data/carta';
+import { esEnlace } from '../lib/carta-md';
 
 interface Props {
   seccion: Seccion;
@@ -25,7 +27,15 @@ const { seccion, numero } = Astro.props;
         <li class:list={['plato', { destacado: p.destacado, 'con-imagen': p.imagen }]}>
           {p.imagen && (
             <div class="foto">
-              <Image src={imagenCarta(p.imagen)!} alt={p.nombre} widths={[120, 240]} sizes="6rem" />
+              {esEnlace(p.imagen) ? (
+                <>
+                  {/* Imagen de internet: si no carga, se cambia por «Imagen no disponible» (script abajo) */}
+                  <img src={p.imagen} alt={p.nombre} loading="lazy" decoding="async" referrerpolicy="no-referrer" data-enlazada />
+                  <ImagenNoDisponible class="reemplazo" />
+                </>
+              ) : (
+                <Image src={imagenCarta(p.imagen)!} alt={p.nombre} widths={[120, 240]} sizes="6rem" />
+              )}
             </div>
           )}
           <div class="cuerpo">
@@ -126,6 +136,16 @@ const { seccion, numero } = Astro.props;
     height: 100%;
     object-fit: contain;
   }
+  /* Respaldo para imágenes enlazadas: oculto hasta que la imagen falle */
+  .foto :global(.reemplazo) {
+    display: none;
+  }
+  .foto.caida :global(img) {
+    display: none;
+  }
+  .foto.caida :global(.reemplazo) {
+    display: grid;
+  }
   @media (max-width: 480px) {
     .plato.con-imagen {
       grid-template-columns: 4.5rem 1fr;
@@ -197,3 +217,12 @@ const { seccion, numero } = Astro.props;
     font-size: 0.95rem;
   }
 </style>
+
+<script>
+  // Si una imagen enlazada (https://…) no carga, se muestra «Imagen no disponible» en su lugar.
+  document.querySelectorAll<HTMLImageElement>('img[data-enlazada]').forEach((img) => {
+    const caer = () => img.parentElement?.classList.add('caida');
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) caer();
+    else img.addEventListener('error', caer, { once: true });
+  });
+</script>

@@ -46,7 +46,7 @@ Corte de solomito en cocción lenta.
 | cualquier otro texto | La descripción del plato (puede ocupar varias líneas) | No |
 | `+ Adición — $6.000` | Recuadro con la adición y su precio | No |
 | `nota: …` | Texto en cursiva al final del plato (varias notas se unen con «·») | No |
-| `imagen: archivo.webp` | Una foto cuadrada pequeña a la izquierda del plato, completa y sin recortes. Ver [Poner foto a un producto](#poner-foto-a-un-producto) | No |
+| `imagen: archivo.webp` o `imagen: https://…` | Una foto cuadrada pequeña a la izquierda del plato, completa y sin recortes. Puede ser un archivo de `src/assets/carta/` o un enlace. Ver [Poner foto a un producto](#poner-foto-a-un-producto) | No |
 | línea vacía | Nada: sirve para separar y que se lea bien | — |
 | `<!-- … -->` | Nada: son comentarios para quien edita | — |
 
@@ -104,6 +104,20 @@ Cualquier plato, bebida o producto puede llevar una foto pequeña a su izquierda
    ```
 
 Si el nombre no coincide con ningún archivo, la publicación se detiene y el aviso te muestra la lista de las fotos que sí existen.
+
+#### Usar un enlace en vez de subir la foto
+
+También puedes pegar el enlace directo a una imagen de internet (por ejemplo, la foto del empaque en la tienda de la marca):
+
+```md
+### Tierra Mágica — $12.000
+imagen: https://tienda-de-la-marca.com/fotos/tierra-magica.jpg
+```
+
+- El enlace debe empezar por **`https://`** y llevar **directo a la imagen** (al abrirlo se ve solo la foto, no una página). En el navegador: clic derecho sobre la foto → **Copiar dirección de imagen**.
+- Si escribes `www.…` sin `https://`, la publicación se detiene y te lo avisa.
+- **Riesgo:** esa imagen no es tuya. Si la otra página la borra, la mueve o cae, la web muestra en su lugar un recuadro con un marco agrietado y el texto **«Imagen no disponible»**. Nada se rompe, pero se nota. Para algo permanente, mejor sube el archivo a `src/assets/carta/`.
+- Instagram, Facebook y Google Drive no sirven: sus enlaces caducan o no llevan a la imagen sola.
 
 ### Cambiar el orden
 Corta y pega los bloques. El orden del archivo es el de la web.

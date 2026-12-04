@@ -121,6 +121,13 @@ export function leerCarta(texto: string, archivo: string, imagenes?: string[]): 
     }
     if (kv && plato && (clave === 'imagen' || clave === 'foto')) {
       const nombre = kv[2].trim();
+      // Un enlace (https://…) se acepta tal cual: si algún día se cae, la web muestra «Imagen no disponible».
+      if (esEnlace(nombre)) {
+        plato.imagen = nombre;
+        return;
+      }
+      if (/^www\.|\.(com|co|net|org)\//i.test(nombre))
+        error(n, 'Si la imagen es un enlace, debe empezar por «https://». Ejemplo: «imagen: https://ejemplo.com/foto.jpg».');
       if (imagenes && !imagenes.includes(nombre))
         error(n, `No encuentro la imagen «${nombre}» en src/assets/carta/. Las que hay: ${imagenes.join(', ') || '(ninguna)'}.`);
       plato.imagen = nombre;
@@ -147,5 +154,8 @@ export function leerCarta(texto: string, archivo: string, imagenes?: string[]): 
   if (!grupos.some((g) => g.secciones.length)) throw new Error(`\n\n[${archivo}] La carta está vacía: no encontré ninguna sección «## …».\n`);
   return grupos;
 }
+
+/** ¿La imagen es un enlace de internet (y no un archivo de src/assets/carta/)? */
+export const esEnlace = (imagen: string) => /^https?:\/\//i.test(imagen);
 
 export const precio = (n: number) => '$' + n.toLocaleString('es-CO');

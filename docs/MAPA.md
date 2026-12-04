@@ -255,7 +255,7 @@ Archivo: **`src/pages/carta.astro`** · Dirección: `/carta/`
   Incluye acompañante                                               ← nota:
 ```
 
-Con `imagen:` (opcional), el plato lleva una foto cuadrada pequeña a la izquierda, completa y sin recortes (por ejemplo, el empaque de una marca de café). Las fotos van en `src/assets/carta/`.
+Con `imagen:` (opcional), el plato lleva una foto cuadrada pequeña a la izquierda, completa y sin recortes (por ejemplo, el empaque de una marca de café). Las fotos van en `src/assets/carta/`, o puede ser un enlace `https://…`; si el enlace se cae, se muestra «Imagen no disponible» (`src/components/ImagenNoDisponible.astro`).
 
 La pieza que dibuja cada sección es `src/components/SeccionCarta.astro` (la comparten la carta y Transilvania).
 

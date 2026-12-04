@@ -1,0 +1,46 @@
+---
+// Reemplazo que se muestra cuando una imagen enlazada (https://…) no carga:
+// un marco con un paisaje partido por una grieta roja y el texto «Imagen no disponible».
+interface Props {
+  class?: string;
+}
+const { class: clase = '' } = Astro.props;
+---
+
+<span class:list={['sin-imagen', clase]} role="img" aria-label="Imagen no disponible">
+  <svg viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="5" y="9" width="38" height="30" rx="1.5" fill="none" stroke="currentColor" stroke-width="2" />
+    <circle cx="16" cy="18" r="3" fill="currentColor" />
+    <path d="M9 35 L19 24 L25 30 L31 23 L39 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+    <path class="grieta" d="M29 7 L25 17 L30 21 L23 30 L27 34 L22 41" fill="none" stroke-width="2.4" stroke-linejoin="bevel" stroke-linecap="round" />
+  </svg>
+  <span class="texto">Imagen no disponible</span>
+</span>
+
+<style>
+  .sin-imagen {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.3rem;
+    width: 100%;
+    height: 100%;
+    color: var(--ceniza);
+    text-align: center;
+  }
+  svg {
+    width: 45%;
+    max-width: 2.6rem;
+  }
+  .grieta {
+    stroke: var(--sangre-viva);
+  }
+  .texto {
+    font-family: var(--f-cap);
+    font-size: 0.52rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+</style>
