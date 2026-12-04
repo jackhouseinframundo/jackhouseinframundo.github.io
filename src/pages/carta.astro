@@ -4,16 +4,15 @@ import Base from '../layouts/Base.astro';
 import SeccionCarta from '../components/SeccionCarta.astro';
 import Brasas from '../components/Brasas.astro';
 import Ornamento from '../components/Ornamento.astro';
-import { carta, barra } from '../data/carta';
+import { gruposCarta, todasLasSecciones } from '../data/carta';
 import { reservarHref } from '../data/sitio';
 import fondo from '../assets/fotos/plato-solomito.webp';
 
-const grupos = [
-  { titulo: 'Cocina', secciones: carta },
-  { titulo: 'Barra', secciones: barra },
-];
-const todas = [...carta, ...barra];
-const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+// Los grupos («# Cocina», «# Barra») y sus secciones salen de contenido/carta.md
+const todas = todasLasSecciones;
+const romano = (n: number) => ['M', 'CM', 'D', 'CD', 'C', 'XC', 'L', 'XL', 'X', 'IX', 'V', 'IV', 'I']
+  .reduce((acc, r, i) => { const v = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1][i]; while (n >= v) { acc += r; n -= v; } return acc; }, '');
+const numeroDe = (id: string) => romano(todas.findIndex((s) => s.id === id) + 1);
 ---
 
 <Base titulo="La Carta" descripcion="Carta de Jack House by La Cocina de Lecter: costillas del diablo, codillo eslavo, hamburguesas Hannibal, Texas Chainsaw Ramen, coctelería sádica, gin y sodas. Precios en pesos colombianos.">
@@ -45,14 +44,14 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
   <div class="contenedor cuerpo">
     {
-      grupos.map((g, gi) => (
+      gruposCarta.map((g) => (
         <>
           <div class="grupo">
             <Ornamento tipo="puas" />
-            <p class="gotica nombre-grupo">{g.titulo}</p>
+            {g.titulo && <p class="gotica nombre-grupo">{g.titulo}</p>}
           </div>
-          {g.secciones.map((s, i) => (
-            <SeccionCarta seccion={s} numero={romanos[(gi === 0 ? 0 : carta.length) + i]} />
+          {g.secciones.map((s) => (
+            <SeccionCarta seccion={s} numero={numeroDe(s.id)} />
           ))}
         </>
       ))

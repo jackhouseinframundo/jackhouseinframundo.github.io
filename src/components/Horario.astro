@@ -123,8 +123,10 @@ const orden = [1, 2, 3, 4, 5, 6, 0];
     const abiertoDeAyer = ayer.cierra !== undefined && ayer.cierra > 24 && hora < ayer.cierra - 24;
     const estado = caja.querySelector<HTMLElement>('[data-estado]')!;
     const fmt = (h: number) => {
-      const hh = h % 24;
-      return hh === 0 ? 'medianoche' : `${hh > 12 ? hh - 12 : hh}:00 ${hh >= 12 ? 'p. m.' : 'a. m.'}`;
+      const hh = Math.floor(h % 24);
+      const mm = String(Math.round((h % 1) * 60)).padStart(2, '0');
+      if (hh === 0 && mm === '00') return 'medianoche';
+      return `${hh % 12 || 12}:${mm} ${hh >= 12 ? 'p. m.' : 'a. m.'}`;
     };
     if (abiertoHoy || abiertoDeAyer) {
       estado.classList.add('abierto');

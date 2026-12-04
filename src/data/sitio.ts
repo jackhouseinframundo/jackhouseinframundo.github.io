@@ -1,4 +1,14 @@
-// Datos generales del sitio. Edita aquí horarios, enlaces y textos.
+// Datos generales del sitio. Edita aquí horarios, enlaces y textos (guía: docs/DATOS.md).
+// La carta y los eventos NO están aquí: van en la carpeta /contenido (guías en docs/CARTA.md y docs/EVENTOS.md).
+import textoEventos from '../../contenido/eventos.md?raw';
+import { leerEventos } from '../lib/eventos-md';
+export type { Evento } from '../lib/eventos-md';
+
+/** Afiches disponibles: todo archivo de imagen dentro de src/assets/afiches/ */
+export const afiches = import.meta.glob<{ default: ImageMetadata }>('../assets/afiches/*.{webp,jpg,jpeg,png,avif}', { eager: true });
+const nombreArchivo = (ruta: string) => ruta.split('/').pop()!;
+export const aficheDe = (nombre: string) =>
+  Object.entries(afiches).find(([ruta]) => nombreArchivo(ruta) === nombre)?.[1].default;
 
 export const sitio = {
   nombre: 'Jack House',
@@ -48,17 +58,12 @@ export const manifiesto = [
   { t: 'Sí a los animales', d: 'Los gatos negros y todas las criaturas de la noche son familia.' },
 ];
 
-export type Evento = { titulo: string; fecha: string; lema?: string; detalle: string[]; afiche?: string };
-// Fecha en formato AAAA-MM-DD. Un evento se oculta solo al día siguiente de su fecha.
-export const eventos: Evento[] = [
-  {
-    titulo: 'La Candelada del Diablo',
-    fecha: '2026-12-05',
-    lema: 'Las brujas no arden. Los malditos sí.',
-    detalle: ['Banda en vivo: Paralel — rock clásico en inglés', 'Cumbia dark en vivo, diciembrina y melancólica'],
-    afiche: 'afiche-candelada',
-  },
-];
+/** Eventos de la sección «Rituales». Se editan en contenido/eventos.md */
+export const eventos = leerEventos(
+  textoEventos,
+  'contenido/eventos.md',
+  Object.keys(afiches).map(nombreArchivo),
+);
 
 export const dominios = [
   {

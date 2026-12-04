@@ -4,8 +4,8 @@ import Base from '../layouts/Base.astro';
 import Brasas from '../components/Brasas.astro';
 import Ornamento from '../components/Ornamento.astro';
 import Horario from '../components/Horario.astro';
-import { carta, barra, precio } from '../data/carta';
-import { sitio, reservarHref, reglas, manifiesto, eventos, dominios } from '../data/sitio';
+import { todasLasSecciones, precio } from '../data/carta';
+import { sitio, reservarHref, reglas, manifiesto, eventos, dominios, aficheDe } from '../data/sitio';
 import { url } from '../lib/url';
 
 import escudo from '../assets/marcas/jackhouse-escudo.webp';
@@ -24,24 +24,28 @@ import genteBarra from '../assets/fotos/gente-barra.webp';
 import genteAmigas from '../assets/fotos/gente-amigas.webp';
 import genteCuero from '../assets/fotos/gente-cuero.webp';
 import genteSombra from '../assets/fotos/gente-sombra.webp';
-import aficheCandelada from '../assets/fotos/afiche-candelada.webp';
 import logoTransilvania from '../assets/marcas/transilvania.webp';
 import logoVampirica from '../assets/marcas/vampirica.webp';
 import logoJason from '../assets/marcas/jason-myers.webp';
 import logoNino from '../assets/marcas/nino-muerto.webp';
 
 const logos = { transilvania: logoTransilvania, vampirica: logoVampirica, 'jason-myers': logoJason, 'nino-muerto': logoNino };
-const afiches = { 'afiche-candelada': aficheCandelada };
 
-const todos = [...carta.flatMap((s) => s.platos)];
-const plato = (n: string) => todos.find((p) => p.nombre === n)!;
+// «Platos firma» de la portada (Círculo II). El nombre debe coincidir con el de contenido/carta.md
+// (sin el ★). Si un plato se renombra o se quita de la carta, su tarjeta simplemente no aparece.
+const todos = todasLasSecciones.flatMap((s) => s.platos);
+const plato = (n: string) => todos.find((p) => p.nombre.toLowerCase() === n.toLowerCase());
 const firmas = [
-  { p: plato('Costillas del diablo'), img: platoCostillas, alt: 'Comensal con un plato de costillas en el antro', pos: '50% 88%' },
-  { p: plato('Solomito antro'), img: platoSolomito, alt: 'Solomito en cocción lenta cortado, con papas' },
-  { p: plato('Chata parrillera'), img: platoCarne, alt: 'Corte de res sellado a la parrilla' },
-  { p: plato('Texas Chainsaw Ramen'), img: aficheRamen, alt: 'Afiche del Texas Chainsaw Ramen' },
-];
-const cocteles = barra.find((s) => s.id === 'cocteles')!.platos;
+  { nombre: 'Costillas del diablo', img: platoCostillas, alt: 'Comensal con un plato de costillas en el antro', pos: '50% 88%' },
+  { nombre: 'Solomito antro', img: platoSolomito, alt: 'Solomito en cocción lenta cortado, con papas' },
+  { nombre: 'Chata parrillera', img: platoCarne, alt: 'Corte de res sellado a la parrilla' },
+  { nombre: 'Texas Chainsaw Ramen', img: aficheRamen, alt: 'Afiche del Texas Chainsaw Ramen' },
+].flatMap((f) => {
+  const p = plato(f.nombre);
+  return p ? [{ ...f, p }] : [];
+});
+// Cócteles de la cinta y la lista de La Barra: la sección {#cocteles} de contenido/carta.md
+const cocteles = todasLasSecciones.find((s) => s.id === 'cocteles')?.platos ?? [];
 const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 ---
 
@@ -122,7 +126,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
               <div class="info">
                 <h3 class="gotica">{p.nombre}</h3>
                 {p.porcion && <p class="cap porcion">{p.porcion}</p>}
-                <p class="precio">{precio(p.precio!)}</p>
+                {p.precio !== undefined && <p class="precio">{precio(p.precio)}</p>}
               </div>
             </li>
           ))
@@ -194,7 +198,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
           <article class="evento revelar" data-fecha={ev.fecha}>
             {ev.afiche && (
               <div class="evento-afiche">
-                <Image src={afiches[ev.afiche as keyof typeof afiches]} alt={`Afiche de ${ev.titulo}`} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 26rem" />
+                <Image src={aficheDe(ev.afiche)!} alt={`Afiche de ${ev.titulo}`} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 26rem" />
               </div>
             )}
             <div class="evento-texto">
