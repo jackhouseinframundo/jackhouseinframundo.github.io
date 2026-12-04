@@ -9,8 +9,8 @@ export const sitio = {
   desde: 2018,
   ubicacion: 'Calle de la Buena Mesa · Envigado, Antioquia',
   mapa: 'https://www.google.com/maps/search/?api=1&query=Jack+House+Antro+Cultural+Envigado',
-  // TODO: cuando haya número de WhatsApp, cámbialo aquí (formato 57XXXXXXXXXX) y el botón de reservar lo usará.
-  whatsapp: '',
+  // WhatsApp de reservas (formato 57XXXXXXXXXX). Vacío = los botones de reservar van al DM de Instagram.
+  whatsapp: '573028306385',
   instagram: 'https://www.instagram.com/jackhouseinframundo/',
   instagramDM: 'https://ig.me/m/jackhouseinframundo',
 };
