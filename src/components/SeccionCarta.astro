@@ -1,0 +1,167 @@
+---
+import Ornamento from './Ornamento.astro';
+import { precio, type Seccion } from '../data/carta';
+
+interface Props {
+  seccion: Seccion;
+  numero?: string;
+}
+const { seccion, numero } = Astro.props;
+---
+
+<section class="seccion-carta" id={seccion.id} aria-labelledby={`t-${seccion.id}`}>
+  <header class="cabeza">
+    {numero && <p class="cap numero">{numero}</p>}
+    <h2 id={`t-${seccion.id}`} class="gotica titulo">{seccion.titulo}</h2>
+    {seccion.lema && <p class="cap lema">{seccion.lema}</p>}
+    <Ornamento tipo="divisor" />
+    {seccion.intro && <p class="intro">{seccion.intro}</p>}
+  </header>
+
+  <ul class="platos">
+    {
+      seccion.platos.map((p) => (
+        <li class:list={['plato', { destacado: p.destacado }]}>
+          <div class="fila">
+            <h3 class="nombre">
+              {p.destacado && <Ornamento tipo="cruz" class="cruz" />}
+              {p.nombre}
+            </h3>
+            <span class="puntos" aria-hidden="true" />
+            {p.precio !== undefined && <span class="precio">{precio(p.precio)}</span>}
+          </div>
+          {p.porcion && <p class="porcion cap">{p.porcion}</p>}
+          {p.descripcion && <p class="descripcion">{p.descripcion}</p>}
+          {p.extras && (
+            <ul class="extras">
+              {p.extras.map((x) => (
+                <li>
+                  <span>+ {x.nombre}</span>
+                  <span>{precio(x.precio)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {p.notas && (
+            <p class="notas">
+              {p.notas.map((n, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  {n}
+                </>
+              ))}
+            </p>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  {seccion.pie && <p class="pie-seccion">{seccion.pie}</p>}
+</section>
+
+<style>
+  .seccion-carta {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    scroll-margin-top: calc(var(--header) + 4rem);
+  }
+  .cabeza {
+    text-align: center;
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .numero {
+    color: var(--acento, var(--sangre-viva));
+    font-size: 0.7rem;
+  }
+  .titulo {
+    font-size: clamp(2.6rem, 7vw, 4.5rem);
+    color: var(--titulo, var(--hueso));
+  }
+  .lema {
+    color: var(--ceniza);
+    font-size: 0.72rem;
+  }
+  .intro {
+    color: var(--ceniza);
+    font-style: italic;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+  .platos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 0 3.5rem;
+  }
+  .plato {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--linea, rgb(241 230 210 / 0.09));
+  }
+  .fila {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .nombre {
+    font-family: var(--f-cap);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+  .destacado .nombre {
+    color: var(--resalte, var(--oro));
+  }
+  .nombre :global(.cruz) {
+    color: var(--acento, var(--sangre-viva));
+    vertical-align: -0.1em;
+    margin-right: 0.35rem;
+  }
+  .puntos {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted var(--humo);
+    transform: translateY(-0.3em);
+  }
+  .precio {
+    font-family: var(--f-cap);
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--precio, var(--sangre-viva));
+    white-space: nowrap;
+  }
+  .porcion {
+    color: var(--ceniza);
+    font-size: 0.66rem;
+    margin-top: 0.35rem;
+  }
+  .descripcion {
+    margin-top: 0.5rem;
+    color: var(--texto-plato, #d6cab6);
+  }
+  .extras {
+    list-style: none;
+    padding: 0.6rem 0.9rem;
+    margin: 0.8rem 0 0;
+    border: 1px solid var(--linea, rgb(241 230 210 / 0.12));
+    font-size: 0.95rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+  .extras li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--ceniza);
+  }
+  .notas {
+    margin-top: 0.5rem;
+    font-style: italic;
+    color: var(--ceniza);
+    font-size: 0.95rem;
+  }
+</style>

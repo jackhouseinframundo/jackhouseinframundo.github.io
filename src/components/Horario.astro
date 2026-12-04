@@ -1,0 +1,138 @@
+---
+import { horario, notaHorario } from '../data/sitio';
+// Orden de lunes a domingo para mostrar
+const orden = [1, 2, 3, 4, 5, 6, 0];
+---
+
+<div class="horario" data-horario={JSON.stringify(horario.map(({ abre, cierra }) => ({ abre, cierra })))}>
+  <p class="estado cap" data-estado aria-live="polite"></p>
+  <table>
+    <caption class="sr-only">Horario de atención</caption>
+    <tbody>
+      {
+        orden.map((i) => (
+          <tr data-dia={i} class:list={{ cerrado: !horario[i].abre }}>
+            <th scope="row">{horario[i].dia}</th>
+            <td>{horario[i].texto}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="nota">{notaHorario}</p>
+</div>
+
+<style>
+  .estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--ceniza);
+  }
+  .estado:empty {
+    display: none;
+  }
+  .estado::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--humo);
+  }
+  .estado.abierto {
+    color: var(--hueso);
+  }
+  .estado.abierto::before {
+    background: var(--sangre-viva);
+    box-shadow: 0 0 0 0 rgb(229 33 45 / 0.7);
+    animation: latido 1.6s infinite;
+  }
+  @keyframes latido {
+    70% {
+      box-shadow: 0 0 0 10px rgb(229 33 45 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgb(229 33 45 / 0);
+    }
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  tr {
+    border-bottom: 1px solid rgb(241 230 210 / 0.08);
+  }
+  th,
+  td {
+    padding: 0.7rem 0;
+    text-align: left;
+    font-weight: 500;
+  }
+  th {
+    font-family: var(--f-cap);
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ceniza);
+    width: 42%;
+  }
+  td {
+    text-align: right;
+  }
+  tr.cerrado td {
+    color: var(--humo);
+    font-style: italic;
+  }
+  tr.hoy th,
+  tr.hoy td {
+    color: var(--hueso);
+  }
+  tr.hoy th::before {
+    content: '✦ ';
+    color: var(--sangre-viva);
+  }
+  .nota {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--ceniza);
+    font-style: italic;
+  }
+</style>
+
+<script>
+  // Calcula si el antro está abierto ahora, en hora de Colombia
+  document.querySelectorAll<HTMLElement>('[data-horario]').forEach((caja) => {
+    const datos: { abre?: number; cierra?: number }[] = JSON.parse(caja.dataset.horario!);
+    const partes = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Bogota',
+      weekday: 'short',
+      hour: 'numeric',
+      minute: 'numeric',
+      hourCycle: 'h23',
+    }).formatToParts(new Date());
+    const dias = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const dia = dias.indexOf(partes.find((p) => p.type === 'weekday')!.value);
+    const hora = Number(partes.find((p) => p.type === 'hour')!.value) + Number(partes.find((p) => p.type === 'minute')!.value) / 60;
+    caja.querySelector(`tr[data-dia="${dia}"]`)?.classList.add('hoy');
+
+    const hoy = datos[dia];
+    const ayer = datos[(dia + 6) % 7];
+    const abiertoHoy = hoy.abre !== undefined && hora >= hoy.abre && hora < hoy.cierra!;
+    const abiertoDeAyer = ayer.cierra !== undefined && ayer.cierra > 24 && hora < ayer.cierra - 24;
+    const estado = caja.querySelector<HTMLElement>('[data-estado]')!;
+    const fmt = (h: number) => {
+      const hh = h % 24;
+      return hh === 0 ? 'medianoche' : `${hh > 12 ? hh - 12 : hh}:00 ${hh >= 12 ? 'p. m.' : 'a. m.'}`;
+    };
+    if (abiertoHoy || abiertoDeAyer) {
+      estado.classList.add('abierto');
+      estado.textContent = `Abierto ahora · cerramos a las ${fmt(abiertoHoy ? hoy.cierra! : ayer.cierra!)}`;
+    } else if (hoy.abre !== undefined && hora < hoy.abre) {
+      estado.textContent = `Cerrado · hoy abrimos a las ${fmt(hoy.abre)}`;
+    } else {
+      estado.textContent = 'Cerrado ahora';
+    }
+  });
+</script>

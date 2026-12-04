@@ -1,0 +1,117 @@
+---
+import Ornamento from './Ornamento.astro';
+import { sitio, reservarHref } from '../data/sitio';
+import { url } from '../lib/url';
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <Ornamento tipo="puas" />
+  <div class="contenedor rejilla">
+    <div class="firma">
+      <p class="gotica nombre">Jack House</p>
+      <p class="cap sub">Antro cultural inframundo · desde {sitio.desde}</p>
+      <p class="lema">«Aquí la oscuridad es hogar.»</p>
+    </div>
+    <nav aria-label="Pie de página">
+      <ul>
+        <li><a href={url('carta/')}>La carta</a></li>
+        <li><a href={url('transilvania/')}>Café Transilvania</a></li>
+        <li><a href={url('#manifiesto')}>Manifiesto</a></li>
+        <li><a href={url('#visitanos')}>Horario y ubicación</a></li>
+      </ul>
+    </nav>
+    <div class="contacto">
+      <a class="boton" href={reservarHref} target="_blank" rel="noopener">Reservar</a>
+      <a class="ig" href={sitio.instagram} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>
+        @jackhouseinframundo
+      </a>
+    </div>
+  </div>
+  <div class="contenedor legal">
+    <p>© {anio} Jack House Antro Cultural Inframundo · Envigado, Colombia. Prohibido el expendio de bebidas embriagantes a menores de edad. El exceso de alcohol es perjudicial para la salud.</p>
+    <p>Universo creado con <a href="https://www.instagram.com/ninomuertoco/" target="_blank" rel="noopener">Niño Muerto Company</a>.</p>
+  </div>
+</footer>
+
+<style>
+  .pie {
+    background: linear-gradient(180deg, var(--negro), #000);
+    padding-bottom: 2.5rem;
+    border-top: 1px solid rgb(192 20 31 / 0.15);
+  }
+  .rejilla {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    padding-block: 4rem 3rem;
+  }
+  .nombre {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .sub {
+    color: var(--sangre-viva);
+    margin-top: 0.5rem;
+    font-size: 0.65rem;
+  }
+  .lema {
+    margin-top: 1.25rem;
+    color: var(--ceniza);
+    font-style: italic;
+  }
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  nav a {
+    font-family: var(--f-cap);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ceniza);
+  }
+  nav a:hover {
+    color: var(--hueso);
+  }
+  .contacto {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    justify-items: start;
+  }
+  .ig {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--ceniza);
+    text-decoration: none;
+  }
+  .ig:hover {
+    color: var(--hueso);
+  }
+  .ig svg {
+    width: 1.4rem;
+  }
+  .legal {
+    border-top: 1px solid rgb(255 255 255 / 0.06);
+    padding-top: 1.5rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--humo);
+  }
+  .legal a {
+    color: var(--ceniza);
+  }
+  @media (max-width: 760px) {
+    .rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

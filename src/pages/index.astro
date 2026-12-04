@@ -1,0 +1,1003 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Brasas from '../components/Brasas.astro';
+import Ornamento from '../components/Ornamento.astro';
+import Horario from '../components/Horario.astro';
+import { carta, barra, precio } from '../data/carta';
+import { sitio, reservarHref, reglas, manifiesto, eventos, dominios } from '../data/sitio';
+import { url } from '../lib/url';
+
+import escudo from '../assets/marcas/jackhouse-escudo.webp';
+import fondoHero from '../assets/fotos/interior-rosa.webp';
+import interiorVampiros from '../assets/fotos/interior-vampiros.webp';
+import interiorAtaud from '../assets/fotos/interior-ataud.webp';
+import interiorAltar from '../assets/fotos/interior-altar.webp';
+import platoCostillas from '../assets/fotos/plato-costillas.webp';
+import platoSolomito from '../assets/fotos/plato-solomito.webp';
+import platoCarne from '../assets/fotos/plato-carne.webp';
+import aficheRamen from '../assets/fotos/afiche-ramen.webp';
+import tragoCopas from '../assets/fotos/trago-copas.webp';
+import tragoMartini from '../assets/fotos/trago-martini.webp';
+import vampiricaBotellas from '../assets/fotos/vampirica-botellas.webp';
+import genteBarra from '../assets/fotos/gente-barra.webp';
+import genteAmigas from '../assets/fotos/gente-amigas.webp';
+import genteCuero from '../assets/fotos/gente-cuero.webp';
+import genteSombra from '../assets/fotos/gente-sombra.webp';
+import aficheCandelada from '../assets/fotos/afiche-candelada.webp';
+import logoTransilvania from '../assets/marcas/transilvania.webp';
+import logoVampirica from '../assets/marcas/vampirica.webp';
+import logoJason from '../assets/marcas/jason-myers.webp';
+import logoNino from '../assets/marcas/nino-muerto.webp';
+
+const logos = { transilvania: logoTransilvania, vampirica: logoVampirica, 'jason-myers': logoJason, 'nino-muerto': logoNino };
+const afiches = { 'afiche-candelada': aficheCandelada };
+
+const todos = [...carta.flatMap((s) => s.platos)];
+const plato = (n: string) => todos.find((p) => p.nombre === n)!;
+const firmas = [
+  { p: plato('Costillas del diablo'), img: platoCostillas, alt: 'Comensal con un plato de costillas en el antro', pos: '50% 88%' },
+  { p: plato('Solomito antro'), img: platoSolomito, alt: 'Solomito en cocción lenta cortado, con papas' },
+  { p: plato('Chata parrillera'), img: platoCarne, alt: 'Corte de res sellado a la parrilla' },
+  { p: plato('Texas Chainsaw Ramen'), img: aficheRamen, alt: 'Afiche del Texas Chainsaw Ramen' },
+];
+const cocteles = barra.find((s) => s.id === 'cocteles')!.platos;
+const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+---
+
+<Base>
+  <!-- ═════════ SUPERFICIE ═════════ -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero-fondo" aria-hidden="true">
+      <Image src={fondoHero} alt="" widths={[640, 1080, 1440]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="hero-fuego" aria-hidden="true"></div>
+    <Brasas densidad={90} />
+
+    <div class="hero-contenido contenedor">
+      <p class="cap kicker entrada">Antro cultural · cultura oscura · alternativa · emergente</p>
+      <h1 id="hero-titulo" class="sr-only">Jack House — Antro Cultural Inframundo, Envigado</h1>
+      <div class="escudo entrada" style="--retraso:.15s">
+        <Image src={escudo} alt="Escudo de Jack House: una casa victoriana en llamas" widths={[360, 560, 800]} sizes="(max-width: 600px) 70vw, 26rem" loading="eager" />
+      </div>
+      <p class="gotica lema entrada" style="--retraso:.35s">{sitio.lema}</p>
+      <div class="acciones entrada" style="--retraso:.5s">
+        <a class="boton" href={url('carta/')}>Ver la carta</a>
+        <a class="boton boton--fantasma" href={reservarHref} target="_blank" rel="noopener">Reservar</a>
+      </div>
+    </div>
+
+    <a class="descender" href="#antro">
+      <span class="cap">Desciende</span>
+      <span class="flecha" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <!-- ═════════ CÍRCULO I · EL ANTRO ═════════ -->
+  <section class="circulo antro" id="antro" aria-labelledby="t-antro">
+    <div class="contenedor dos-columnas">
+      <div class="texto">
+        <p class="cap numero revelar">Círculo I</p>
+        <h2 id="t-antro" class="gotica titulo revelar">El Antro</h2>
+        <p class="grande revelar">Somos el refugio de la resistencia, un lugar donde la oscuridad no discrimina.</p>
+        <p class="revelar">
+          Desde {sitio.desde}, en la Calle de la Buena Mesa de Envigado, Jack House es casa para la cultura oscura, alternativa y emergente.
+          Platos para almas más oscuras, música bohemia y pesada, coctelería sádica y una cerveza propia que nace en el inframundo.
+        </p>
+        <p class="revelar">Velas, cadenas, retratos de vampiros y Black Sabbath en las paredes. Aquí la oscuridad es hogar.</p>
+        <ul class="sellos revelar">
+          <li><span class="gotica">Cocina</span><span class="cap">de cocción lenta</span></li>
+          <li><span class="gotica">Barra</span><span class="cap">coctelería sádica</span></li>
+          <li><span class="gotica">Música</span><span class="cap">bohemian & heavy</span></li>
+        </ul>
+      </div>
+      <div class="collage" aria-label="Fotos del interior">
+        <figure class="c1 revelar"><Image src={interiorVampiros} alt="Pared con retratos de Drácula y Vlad Tepes, velas rojas y cadenas" widths={[480, 800]} sizes="(max-width: 900px) 60vw, 26rem" /></figure>
+        <figure class="c2 revelar" style="--retraso:.15s"><Image src={interiorAtaud} alt="Florero en forma de ataúd con una rosa marchita sobre un libro" widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
+        <figure class="c3 revelar" style="--retraso:.3s"><Image src={interiorAltar} alt="Altar con una pintura roja iluminada por luces de neón" widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <Ornamento tipo="puas" />
+
+  <!-- ═════════ CÍRCULO II · LA COCINA DE LECTER ═════════ -->
+  <section class="circulo cocina" id="cocina" aria-labelledby="t-cocina">
+    <div class="contenedor">
+      <header class="cabeza-centro">
+        <p class="cap numero revelar">Círculo II</p>
+        <h2 id="t-cocina" class="gotica titulo revelar">La Cocina de Lecter</h2>
+        <p class="cap sub revelar">Gore & Goth Kitchen · comida para rockstars</p>
+        <Ornamento tipo="divisor" />
+        <p class="intro revelar">Costillas de 14 a 16 horas, codillo de 12 a 14, salsas a base de bourbon y madera de Jack N°7. Cocción lenta: aquí nada sale rápido.</p>
+      </header>
+
+      <ul class="firmas">
+        {
+          firmas.map(({ p, img, alt, pos }, i) => (
+            <li class="firma revelar" style={`--retraso:${i * 0.1}s`}>
+              <div class="foto">
+                <Image src={img} alt={alt} style={pos ? `object-position:${pos}` : undefined} widths={[400, 700]} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 18rem" />
+              </div>
+              <div class="info">
+                <h3 class="gotica">{p.nombre}</h3>
+                {p.porcion && <p class="cap porcion">{p.porcion}</p>}
+                <p class="precio">{precio(p.precio!)}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="centro revelar"><a class="boton" href={url('carta/')}>La carta completa</a></p>
+    </div>
+  </section>
+
+  <!-- ═════════ CÍRCULO III · LA BARRA ═════════ -->
+  <section class="circulo barra" id="barra" aria-labelledby="t-barra">
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta-pista gotica">
+        {[0, 1].map(() => <span>{cocteles.map((c) => <>{c.nombre} <i>✦</i> </>)}</span>)}
+      </div>
+    </div>
+
+    <div class="contenedor dos-columnas invertida">
+      <div class="texto">
+        <p class="cap numero revelar">Círculo III</p>
+        <h2 id="t-barra" class="gotica titulo revelar">La Barra</h2>
+        <p class="grande revelar">Bebidas dignas del antro más polémico de la ciudad.</p>
+        <ul class="tragos revelar">
+          {
+            cocteles.slice(0, 5).map((c) => (
+              <li>
+                <span class="nombre cap">{c.nombre}</span>
+                <span class="desc">{c.descripcion}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="boton boton--fantasma revelar" href={url('carta/#cocteles')}>Toda la barra</a>
+      </div>
+      <div class="collage collage-barra">
+        <figure class="c1 revelar"><Image src={tragoCopas} alt="Copas de vino tinto entre velas y calaveras" widths={[480, 800]} sizes="(max-width: 900px) 60vw, 26rem" /></figure>
+        <figure class="c2 revelar" style="--retraso:.15s"><Image src={tragoMartini} alt="Cóctel en copa de martini junto a una vela y un libro de Stephen King" widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
+      </div>
+    </div>
+
+    <div class="contenedor">
+      <article class="vampirica revelar">
+        <div class="vampirica-foto">
+          <Image src={vampiricaBotellas} alt="Botellas de cerveza Vampírica Bitch junto a una vela roja" widths={[480, 800]} sizes="(max-width: 800px) 90vw, 30rem" />
+        </div>
+        <div class="vampirica-texto">
+          <p class="cap">Cerveza de la casa · Bukowski Beer</p>
+          <h3>Vampírica Bitch</h3>
+          <p>No es una cerveza común: es una cerveza sacada de lo más profundo del inframundo, a base de Jack Daniel’s.</p>
+          <a href="https://www.instagram.com/vampiricabitchbukowskibeer/" target="_blank" rel="noopener" class="enlace">@vampiricabitchbukowskibeer →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═════════ RITUALES ═════════ -->
+  <section class="circulo rituales" id="rituales" aria-labelledby="t-rituales">
+    <div class="contenedor">
+      <header class="cabeza-centro">
+        <p class="cap numero revelar">Círculo IV</p>
+        <h2 id="t-rituales" class="gotica titulo revelar">Rituales</h2>
+        <p class="cap sub revelar">Bandas en vivo · cine · noches temáticas</p>
+        <Ornamento tipo="divisor" />
+      </header>
+
+      {
+        eventos.map((ev) => (
+          <article class="evento revelar" data-fecha={ev.fecha}>
+            {ev.afiche && (
+              <div class="evento-afiche">
+                <Image src={afiches[ev.afiche as keyof typeof afiches]} alt={`Afiche de ${ev.titulo}`} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 26rem" />
+              </div>
+            )}
+            <div class="evento-texto">
+              <p class="cap fecha">
+                {new Date(ev.fecha + 'T12:00:00-05:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Bogota' })}
+              </p>
+              <h3 class="gotica">{ev.titulo}</h3>
+              {ev.lema && <p class="grande">{ev.lema}</p>}
+              <ul>
+                {ev.detalle.map((d) => (
+                  <li>
+                    <Ornamento tipo="estrella" /> {d}
+                  </li>
+                ))}
+              </ul>
+              <a class="boton" href={reservarHref} target="_blank" rel="noopener">Asegura tu lugar</a>
+            </div>
+          </article>
+        ))
+      }
+      <p class="sin-eventos revelar" data-sin-eventos hidden>Los próximos rituales se anuncian en <a href={sitio.instagram} target="_blank" rel="noopener">@jackhouseinframundo</a>.</p>
+
+      <div class="almas" aria-label="Las almas del antro">
+        <figure class="revelar"><Image src={genteBarra} alt="Mujer gótica sentada en la barra" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+        <figure class="revelar" style="--retraso:.1s"><Image src={genteAmigas} alt="Dos amigas posando en el antro" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+        <figure class="revelar" style="--retraso:.2s"><Image src={genteCuero} alt="Mujer de cuero y medias de red frente al letrero de Jack House" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+        <figure class="revelar" style="--retraso:.3s"><Image src={genteSombra} alt="Retrato en penumbra con luz roja" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ANTES DE VENIR ═════════ -->
+  <section class="circulo reglas" id="reglas" aria-labelledby="t-reglas">
+    <div class="contenedor">
+      <header class="cabeza-centro">
+        <p class="cap numero revelar">Círculo V</p>
+        <h2 id="t-reglas" class="gotica titulo revelar">Antes de venir</h2>
+        <p class="cap sub revelar">Infórmate antes de bajar</p>
+      </header>
+      <ol class="lista-reglas">
+        {
+          reglas.map((r, i) => (
+            <li class="revelar" style={`--retraso:${i * 0.08}s`}>
+              <span class="sello" aria-hidden="true">⊘</span>
+              <div>
+                <h3 class="cap">{r.t}</h3>
+                <p>{r.d}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="cierre gotica revelar">Acepta las reglas del inframundo y serás bien atendido en el infierno.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ MANIFIESTO ═════════ -->
+  <section class="circulo manifiesto" id="manifiesto" aria-labelledby="t-manifiesto">
+    <div class="contenedor">
+      <header class="cabeza-centro">
+        <p class="cap numero revelar">Círculo VI</p>
+        <h2 id="t-manifiesto" class="gotica titulo revelar">Manifiesto</h2>
+        <p class="grande revelar">Somos el refugio de la resistencia.<br />Un lugar donde la oscuridad no discrimina.</p>
+      </header>
+      <ul class="principios">
+        {
+          manifiesto.map((m, i) => (
+            <li class="revelar" style={`--retraso:${(i % 3) * 0.08}s`}>
+              <span class="cap n">{romanos[i]}</span>
+              <h3>{m.t}</h3>
+              <p>{m.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="cierre gotica revelar">En el inframundo no hay espacio para la indiferencia.<br />Aquí la oscuridad es hogar.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ DOMINIOS ═════════ -->
+  <section class="circulo dominios" id="dominios" aria-labelledby="t-dominios">
+    <div class="contenedor">
+      <header class="cabeza-centro">
+        <p class="cap numero revelar">Círculo VII</p>
+        <h2 id="t-dominios" class="gotica titulo revelar">Los dominios del Inframundo</h2>
+        <Ornamento tipo="divisor" />
+      </header>
+      <ul class="lista-dominios">
+        {
+          dominios.map((d, i) => (
+            <li class:list={['dominio', `dominio--${d.id}`, 'revelar']} style={`--retraso:${i * 0.08}s`}>
+              <a href={d.interno ? url(d.href) : d.href} target={d.interno ? undefined : '_blank'} rel={d.interno ? undefined : 'noopener'}>
+                <div class="logo">
+                  <Image src={logos[d.logo as keyof typeof logos]} alt="" widths={[320, 560]} sizes="(max-width: 700px) 80vw, 16rem" />
+                </div>
+                <p class="cap rol">{d.rol}</p>
+                <h3 class="gotica">{d.nombre}</h3>
+                <p>{d.texto}</p>
+                <span class="ir cap">{d.interno ? 'Entrar' : 'Ver en Instagram'} →</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ VISÍTANOS ═════════ -->
+  <section class="circulo visitanos" id="visitanos" aria-labelledby="t-visitanos">
+    <Brasas densidad={40} />
+    <div class="contenedor dos-columnas">
+      <div class="texto">
+        <p class="cap numero revelar">El fondo</p>
+        <h2 id="t-visitanos" class="gotica titulo revelar">Visítanos</h2>
+        <p class="grande revelar">{sitio.ubicacion}</p>
+        <p class="revelar">En la Calle Muerta te esperamos. Las mesas se llenan: reserva antes de bajar.</p>
+        <div class="acciones revelar">
+          <a class="boton" href={reservarHref} target="_blank" rel="noopener">Reservar</a>
+          <a class="boton boton--fantasma" href={sitio.mapa} target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="revelar" style="--retraso:.15s">
+        <h3 class="cap subtitulo">Horario</h3>
+        <Horario />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Oculta los eventos cuya fecha ya pasó (hora de Colombia)
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date());
+  const eventos = document.querySelectorAll<HTMLElement>('[data-fecha]');
+  let vigentes = 0;
+  eventos.forEach((ev) => {
+    if (ev.dataset.fecha! < hoy) ev.remove();
+    else vigentes++;
+  });
+  if (!vigentes) document.querySelector<HTMLElement>('[data-sin-eventos]')!.hidden = false;
+</script>
+
+<style>
+  /* ——— héroe ——— */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    padding-block: calc(var(--header) + 2rem) 6rem;
+  }
+  .hero-fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .hero-fondo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.1) brightness(0.35) contrast(1.1);
+    transform: scale(1.08);
+    animation: respirar 18s ease-in-out infinite alternate;
+  }
+  @keyframes respirar {
+    to {
+      transform: scale(1.16) translateY(-1.5%);
+    }
+  }
+  .hero-fuego {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 45% at 50% 105%, rgb(242 98 27 / 0.55), rgb(192 20 31 / 0.3) 40%, transparent 70%),
+      radial-gradient(ellipse at 50% 40%, transparent 30%, rgb(8 6 5 / 0.85) 80%),
+      linear-gradient(180deg, rgb(8 6 5 / 0.6), transparent 30%, transparent 70%, var(--negro));
+  }
+  .hero-contenido {
+    position: relative;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+  }
+  .kicker {
+    color: var(--ceniza);
+    font-size: clamp(0.55rem, 1.6vw, 0.72rem);
+  }
+  .escudo {
+    width: min(22rem, 66vw, 44svh);
+  }
+  .escudo :global(img) {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 30px rgb(242 98 27 / 0.45)) drop-shadow(0 20px 40px rgb(0 0 0 / 0.8));
+    animation: llama 4s ease-in-out infinite;
+  }
+  @keyframes llama {
+    50% {
+      filter: drop-shadow(0 0 48px rgb(242 98 27 / 0.65)) drop-shadow(0 20px 40px rgb(0 0 0 / 0.8));
+    }
+  }
+  .lema {
+    font-size: clamp(1.9rem, 5.5vw, 3.4rem);
+    color: var(--hueso);
+    text-shadow: 0 0 24px rgb(192 20 31 / 0.7);
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+  .descender {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    color: var(--ceniza);
+    text-decoration: none;
+    font-size: 0.85rem;
+  }
+  .flecha {
+    width: 1px;
+    height: 2.75rem;
+    background: linear-gradient(var(--sangre-viva), transparent);
+    animation: caer 2.2s ease-in-out infinite;
+    transform-origin: top;
+  }
+  @keyframes caer {
+    0% { transform: scaleY(0); opacity: 1; }
+    60% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); opacity: 0; }
+  }
+
+  /* ——— círculos: comunes ——— */
+  .circulo {
+    position: relative;
+    padding-block: clamp(5rem, 12vw, 9rem);
+    overflow: hidden;
+  }
+  .numero {
+    color: var(--sangre-viva);
+    font-size: 0.7rem;
+    margin-bottom: 0.75rem;
+  }
+  .titulo {
+    font-size: clamp(3rem, 9vw, 6rem);
+    margin-bottom: 1.5rem;
+  }
+  .grande {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    line-height: 1.3;
+    font-style: italic;
+    color: var(--hueso);
+    margin-bottom: 1.25rem;
+  }
+  .texto > p:not(.grande):not(.numero) {
+    color: #d1c4ae;
+    margin-bottom: 1rem;
+    max-width: 36rem;
+  }
+  .cabeza-centro {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .cabeza-centro .titulo {
+    margin-bottom: 0.25rem;
+  }
+  .sub {
+    color: var(--ceniza);
+    font-size: 0.7rem;
+    margin-bottom: 0.75rem;
+  }
+  .intro {
+    color: #d1c4ae;
+    max-width: 40rem;
+    margin-top: 1rem;
+  }
+  .centro {
+    text-align: center;
+    margin-top: 3rem;
+  }
+  .dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .invertida > :first-child {
+    order: 2;
+  }
+  figure {
+    margin: 0;
+  }
+  .collage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(6, minmax(3rem, 1fr));
+    aspect-ratio: 5 / 6;
+  }
+  .collage figure {
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.7);
+    outline: 1px solid rgb(241 230 210 / 0.08);
+    outline-offset: -1px;
+  }
+  .collage :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter 0.6s;
+    filter: saturate(1.05) contrast(1.05);
+  }
+  .collage figure:hover :global(img) {
+    transform: scale(1.05);
+  }
+  .collage .c1 { grid-area: 1 / 1 / 6 / 5; }
+  .collage .c2 { grid-area: 2 / 4 / 5 / 7; z-index: 1; }
+  .collage .c3 { grid-area: 4 / 2 / 7 / 5; z-index: 2; }
+  .collage-barra .c1 { grid-area: 1 / 2 / 6 / 7; }
+  .collage-barra .c2 { grid-area: 3 / 1 / 7 / 4; z-index: 1; }
+
+  /* ——— antro ——— */
+  .antro {
+    background: radial-gradient(ellipse at 0% 50%, rgb(92 8 13 / 0.35), transparent 60%);
+  }
+  .sellos {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    border-top: 1px solid rgb(241 230 210 / 0.1);
+    padding-top: 1.5rem;
+  }
+  .sellos li {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .sellos .gotica {
+    font-size: 1.8rem;
+    color: var(--oro);
+  }
+  .sellos .cap {
+    font-size: 0.6rem;
+    color: var(--ceniza);
+  }
+
+  /* ——— cocina ——— */
+  .cocina {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(242 98 27 / 0.12), transparent 50%),
+      var(--carbon);
+  }
+  .firmas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  .firma {
+    background: var(--hollin);
+    border: 1px solid rgb(241 230 210 / 0.07);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+  }
+  .firma:hover {
+    border-color: rgb(192 20 31 / 0.6);
+    box-shadow: var(--sombra-fuego);
+  }
+  .firma .foto {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  .firma .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s;
+  }
+  .firma:hover .foto :global(img) {
+    transform: scale(1.06);
+  }
+  .firma .info {
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .firma h3 {
+    font-size: 1.75rem;
+  }
+  .firma .porcion {
+    font-size: 0.6rem;
+    color: var(--ceniza);
+  }
+  .firma .precio {
+    font-family: var(--f-cap);
+    font-weight: 600;
+    color: var(--sangre-viva);
+    margin-top: 0.25rem;
+  }
+
+  /* ——— barra ——— */
+  .barra {
+    padding-top: 0;
+  }
+  .cinta {
+    overflow: hidden;
+    border-block: 1px solid rgb(192 20 31 / 0.3);
+    background: var(--vino);
+    margin-bottom: clamp(4rem, 10vw, 7rem);
+    transform: rotate(-1.5deg) scale(1.03);
+  }
+  .cinta-pista {
+    display: flex;
+    width: max-content;
+    animation: cinta 40s linear infinite;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    padding-block: 0.8rem;
+    white-space: nowrap;
+  }
+  .cinta-pista span {
+    padding-right: 1rem;
+  }
+  .cinta-pista i {
+    font-style: normal;
+    color: var(--oro);
+    font-size: 0.6em;
+    padding-inline: 0.6rem;
+    vertical-align: middle;
+  }
+  @keyframes cinta {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .tragos {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .tragos li {
+    display: grid;
+    gap: 0.15rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid rgb(241 230 210 / 0.08);
+  }
+  .tragos .nombre {
+    color: var(--oro);
+    font-size: 0.8rem;
+  }
+  .tragos .desc {
+    color: #d1c4ae;
+  }
+  .vampirica {
+    margin-top: clamp(4rem, 9vw, 7rem);
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    background:
+      radial-gradient(ellipse at 100% 50%, rgb(255 61 127 / 0.18), transparent 60%),
+      #120610;
+    border: 1px solid rgb(255 61 127 / 0.25);
+    overflow: hidden;
+  }
+  .vampirica-foto {
+    height: 100%;
+  }
+  .vampirica-foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .vampirica-texto {
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+    display: grid;
+    gap: 1rem;
+  }
+  .vampirica-texto .cap {
+    color: var(--magenta);
+    font-size: 0.65rem;
+  }
+  .vampirica-texto h3 {
+    font-family: var(--f-cap);
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: #ff8fb4;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 30px rgb(255 61 127 / 0.5);
+  }
+  .enlace {
+    color: var(--magenta);
+    text-decoration: none;
+    font-family: var(--f-cap);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ——— rituales ——— */
+  .rituales {
+    background: linear-gradient(180deg, var(--negro), var(--carbon));
+  }
+  .evento {
+    display: grid;
+    grid-template-columns: minmax(0, 26rem) 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+  .evento-afiche {
+    box-shadow: 0 30px 80px rgb(192 20 31 / 0.25);
+    transform: rotate(-2deg);
+  }
+  .evento-afiche :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .evento-texto {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  .evento .fecha {
+    color: var(--sangre-viva);
+  }
+  .evento h3 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+  }
+  .evento ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: grid;
+    gap: 0.5rem;
+    color: #d1c4ae;
+  }
+  .evento ul :global(svg) {
+    color: var(--sangre-viva);
+    display: inline-block;
+  }
+  .sin-eventos {
+    text-align: center;
+    color: var(--ceniza);
+    margin-bottom: 3rem;
+  }
+  .almas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .almas figure {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+  .almas figure:nth-child(even) {
+    transform: translateY(2rem);
+  }
+  .almas :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.35) contrast(1.1);
+    transition: filter 0.6s, transform 1s;
+  }
+  .almas figure:hover :global(img) {
+    filter: none;
+    transform: scale(1.04);
+  }
+
+  /* ——— reglas ——— */
+  .reglas {
+    background:
+      radial-gradient(ellipse at 50% 100%, rgb(123 63 209 / 0.16), transparent 60%),
+      var(--negro);
+  }
+  .lista-reglas {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 52rem;
+    display: grid;
+    gap: 0;
+  }
+  .lista-reglas li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgb(241 230 210 / 0.08);
+  }
+  .sello {
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--sangre-viva);
+  }
+  .lista-reglas h3 {
+    font-size: 0.9rem;
+    color: var(--hueso);
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.2em;
+  }
+  .lista-reglas p {
+    color: #d1c4ae;
+  }
+  .cierre {
+    text-align: center;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    margin-top: 3.5rem;
+    color: var(--hueso);
+    line-height: 1.25;
+  }
+
+  /* ——— manifiesto ——— */
+  .manifiesto {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(123 63 209 / 0.45), transparent 60%),
+      linear-gradient(180deg, var(--violeta-noche), #0d0616);
+    border-block: 1px solid rgb(123 63 209 / 0.35);
+  }
+  .manifiesto .numero {
+    color: #b88cff;
+  }
+  .manifiesto .titulo {
+    color: #e4d4ff;
+    text-shadow: 0 0 40px rgb(123 63 209 / 0.8);
+  }
+  .principios {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1px;
+    background: rgb(123 63 209 / 0.3);
+    border: 1px solid rgb(123 63 209 / 0.3);
+  }
+  .principios li {
+    flex: 1 1 16rem;
+    background: #120a1f;
+    padding: 2rem 1.75rem;
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    transition: background 0.4s;
+  }
+  .principios li:hover {
+    background: #1d0f33;
+  }
+  .principios .n {
+    color: #b88cff;
+    font-size: 0.65rem;
+  }
+  .principios h3 {
+    font-family: var(--f-cap);
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #efe6ff;
+  }
+  .principios p {
+    color: #cbbfe0;
+  }
+  .manifiesto .cierre {
+    color: #e4d4ff;
+  }
+
+  /* ——— dominios ——— */
+  .lista-dominios {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  .dominio a {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    background: var(--carbon);
+    border: 1px solid rgb(241 230 210 / 0.08);
+    transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+  }
+  .dominio a:hover {
+    border-color: var(--c, var(--sangre));
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.6), 0 0 40px color-mix(in srgb, var(--c, var(--sangre)) 25%, transparent);
+  }
+  .dominio--transilvania { --c: #3fae4a; }
+  .dominio--vampirica { --c: var(--magenta); }
+  .dominio--jason { --c: #d9d9d9; }
+  .dominio--nino { --c: #b88cff; }
+  .dominio .logo {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #000;
+    margin-bottom: 0.5rem;
+  }
+  .dominio .logo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .dominio--vampirica .logo :global(img) {
+    object-fit: cover;
+  }
+  .dominio .rol {
+    color: var(--c);
+    font-size: 0.6rem;
+  }
+  .dominio h3 {
+    font-size: 1.9rem;
+  }
+  .dominio p:not(.rol) {
+    color: #cfc2ad;
+    font-size: 1rem;
+  }
+  .dominio .ir {
+    color: var(--ceniza);
+    font-size: 0.65rem;
+    margin-top: 0.5rem;
+  }
+  .dominio a:hover .ir {
+    color: var(--hueso);
+  }
+
+  /* ——— visítanos ——— */
+  .visitanos {
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 120%, rgb(242 98 27 / 0.35), rgb(192 20 31 / 0.2) 45%, transparent 75%),
+      var(--negro);
+  }
+  .visitanos .contenedor {
+    position: relative;
+    align-items: start;
+  }
+  .visitanos .acciones {
+    justify-content: flex-start;
+    margin-top: 1.5rem;
+  }
+  .subtitulo {
+    color: var(--sangre-viva);
+    margin-bottom: 1rem;
+    font-size: 0.75rem;
+  }
+
+  /* ——— responsivo ——— */
+  @media (max-width: 1100px) {
+    .firmas,
+    .lista-dominios {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 900px) {
+    .dos-columnas,
+    .evento,
+    .vampirica {
+      grid-template-columns: 1fr;
+    }
+    .invertida > :first-child {
+      order: 0;
+    }
+    .evento-afiche {
+      max-width: 24rem;
+      margin-inline: auto;
+    }
+    .vampirica-foto {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (max-width: 640px) {
+    .firmas,
+    .lista-dominios {
+      grid-template-columns: 1fr;
+    }
+    .almas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .sellos .gotica {
+      font-size: 1.4rem;
+    }
+    .lista-reglas li {
+      gap: 1rem;
+    }
+  }
+</style>

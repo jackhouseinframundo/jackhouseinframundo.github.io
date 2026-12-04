@@ -1,0 +1,76 @@
+---
+// Brasas que suben desde el fondo. Canvas liviano: se pausa fuera de pantalla y respeta "reducir movimiento".
+interface Props {
+  densidad?: number;
+}
+const { densidad = 70 } = Astro.props;
+---
+
+<canvas class="brasas" data-brasas data-densidad={densidad} aria-hidden="true"></canvas>
+
+<style>
+  .brasas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLCanvasElement>('[data-brasas]').forEach((canvas) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d')!;
+    const total = Number(canvas.dataset.densidad) || 70;
+    let w = 0, h = 0, dpr = 1, activo = true, id = 0;
+    type B = { x: number; y: number; r: number; v: number; o: number; f: number; t: number };
+    const brasas: B[] = [];
+    const nueva = (inicio = false): B => ({
+      x: Math.random() * w,
+      y: inicio ? Math.random() * h : h + 10,
+      r: Math.random() * 1.8 + 0.4,
+      v: Math.random() * 0.6 + 0.25,
+      o: Math.random() * 0.6 + 0.3,
+      f: Math.random() * 0.02 + 0.005,
+      t: Math.random() * 100,
+    });
+    const medir = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    medir();
+    const cuantas = Math.round(total * Math.min(1, w / 1200 + 0.35));
+    for (let i = 0; i < cuantas; i++) brasas.push(nueva(true));
+    const dibujar = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const b of brasas) {
+        b.t += b.f;
+        b.y -= b.v;
+        b.x += Math.sin(b.t * 3) * 0.35;
+        const vida = Math.max(0, b.y / h);
+        if (b.y < -10) Object.assign(b, nueva());
+        const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 4);
+        g.addColorStop(0, `rgba(255, 196, 90, ${b.o * vida})`);
+        g.addColorStop(0.4, `rgba(242, 98, 27, ${b.o * vida * 0.6})`);
+        g.addColorStop(1, 'rgba(192, 20, 31, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (activo) id = requestAnimationFrame(dibujar);
+    };
+    new IntersectionObserver(([e]) => {
+      activo = e.isIntersecting;
+      cancelAnimationFrame(id);
+      if (activo) id = requestAnimationFrame(dibujar);
+    }).observe(canvas);
+    addEventListener('resize', medir, { passive: true });
+  });
+</script>

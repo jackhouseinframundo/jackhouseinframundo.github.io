@@ -1,0 +1,95 @@
+---
+// Puerta de edad: el antro es +18. Se recuerda la respuesta en este navegador.
+// El contenido sigue en el HTML para buscadores y lectores; solo se cubre visualmente.
+---
+
+<div class="puerta" data-puerta role="dialog" aria-modal="true" aria-labelledby="puerta-titulo" hidden>
+  <div class="caja">
+    <p class="cap aviso">Solo mayores de 18</p>
+    <h2 id="puerta-titulo" class="gotica">¿Te atreves a entrar al Inframundo?</h2>
+    <p class="texto">Jack House es un antro para adultos. Al entrar confirmas que tienes 18 años o más.</p>
+    <div class="acciones">
+      <button class="boton" type="button" data-entrar>Soy mayor de edad</button>
+      <a class="boton boton--fantasma" href="https://www.google.com/">Todavía no</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .puerta {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    display: grid;
+    place-items: center;
+    padding: var(--pad);
+    background:
+      radial-gradient(ellipse at 50% 120%, rgb(192 20 31 / 0.55), transparent 65%),
+      rgb(4 3 3 / 0.96);
+    backdrop-filter: blur(14px);
+    animation: aparecer 0.8s ease both;
+  }
+  .puerta[hidden] {
+    display: none;
+  }
+  .puerta.saliendo {
+    animation: desvanecer 0.7s ease forwards;
+  }
+  .caja {
+    max-width: 34rem;
+    text-align: center;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+  }
+  .aviso {
+    color: var(--sangre-viva);
+  }
+  h2 {
+    font-size: clamp(2.4rem, 8vw, 4rem);
+    text-shadow: 0 0 30px rgb(192 20 31 / 0.6);
+  }
+  .texto {
+    color: var(--ceniza);
+  }
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes desvanecer {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+</style>
+
+<script>
+  const CLAVE = 'jackhouse-mayor-de-edad';
+  const puerta = document.querySelector<HTMLElement>('[data-puerta]')!;
+  let aceptado = false;
+  try {
+    aceptado = localStorage.getItem(CLAVE) === 'si';
+  } catch {}
+  if (!aceptado) {
+    puerta.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    puerta.querySelector<HTMLButtonElement>('[data-entrar]')!.focus();
+  }
+  puerta.querySelector('[data-entrar]')!.addEventListener('click', () => {
+    try {
+      localStorage.setItem(CLAVE, 'si');
+    } catch {}
+    document.documentElement.style.overflow = '';
+    puerta.classList.add('saliendo');
+    setTimeout(() => (puerta.hidden = true), 700);
+  });
+</script>
