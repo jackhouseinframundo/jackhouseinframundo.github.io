@@ -40,6 +40,16 @@ function texto(f, s, size, cx, y, color, espacio = 0) {
   return `<path d="${d}" fill="${color}"/>`;
 }
 
+/** Dibuja una letra con su contorno real centrado en (cx, cy), no su línea base. */
+function letraCentrada(f, letra, size, cx, cy, color) {
+  const g = f.charToGlyph(letra), bb = g.getBoundingBox(), s = size / f.unitsPerEm;
+  const x = cx - ((bb.x1 + bb.x2) / 2) * s, y = cy + ((bb.y1 + bb.y2) / 2) * s;
+  return `<path d="${g.getPath(x, y, size).toPathData(2)}" fill="${color}"/>`;
+}
+// La J gótica carga su peso abajo (el rizo): centrada al milímetro se ve baja.
+// Se sube un poco (en fracción del radio) para que se vea centrada.
+const AJUSTE_J = Number(process.env.AJUSTE_J ?? 0.04);
+
 // --- El código QR ---
 const qr = QRCode.create(URL_QR, { errorCorrectionLevel: 'H' });
 const n = qr.modules.size, m = (r, c) => qr.modules.get(r, c);
@@ -69,7 +79,7 @@ function qrSVG(t, x0, y0) { // t = tamaño de cada módulo
   // Centro: «J» gótica (como en el logo), la cruz de la web, el escudo en llamas o nada
   const k = (R * 1.5) / 36; // la cruz mide 24 × 36
   const centros = {
-    jota: disco + texto(gotica, 'J', R * 1.5, lx, ly + R * 0.52, C.hueso),
+    jota: disco + letraCentrada(gotica, 'J', R * 1.5, lx, ly - R * AJUSTE_J, C.hueso),
     cruz: `<circle cx="${lx}" cy="${ly}" r="${R + 0.55 * t}" fill="${C.papel}"/>` +
       `<g transform="translate(${lx - 12 * k} ${ly - 18 * k}) scale(${k})" fill="${C.sangre}">` +
       `<path d="M10.5 0h3v8.5H22v3h-8.5V36h-3V11.5H2v-3h8.5Z"/><path d="M0 10l2-1.5V13Z M24 10l-2-1.5V13Z M12 36l-2.2-2h4.4Z"/></g>`,
