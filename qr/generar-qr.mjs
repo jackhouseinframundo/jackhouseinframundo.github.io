@@ -46,9 +46,8 @@ function letraCentrada(f, letra, size, cx, cy, color) {
   const x = cx - ((bb.x1 + bb.x2) / 2) * s, y = cy + ((bb.y1 + bb.y2) / 2) * s;
   return `<path d="${g.getPath(x, y, size).toPathData(2)}" fill="${color}"/>`;
 }
-// La J gótica carga su peso abajo (el rizo): centrada al milímetro se ve baja.
-// Se sube un poco (en fracción del radio) para que se vea centrada.
-const AJUSTE_J = Number(process.env.AJUSTE_J ?? 0.04);
+// Desplazamiento vertical de la J, en fracción del radio (positivo = sube). 0 = centrada exacta por su contorno.
+const AJUSTE_J = Number(process.env.AJUSTE_J ?? 0);
 
 // --- El código QR ---
 const qr = QRCode.create(URL_QR, { errorCorrectionLevel: 'H' });
