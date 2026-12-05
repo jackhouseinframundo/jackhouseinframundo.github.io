@@ -46,7 +46,7 @@ Corte de solomito en cocción lenta.
 | cualquier otro texto | La descripción del plato (puede ocupar varias líneas) | No |
 | `+ Adición — $6.000` | Recuadro con la adición y su precio | No |
 | `nota: …` | Texto en cursiva al final del plato (varias notas se unen con «·») | No |
-| `imagen: archivo.webp` o `imagen: https://…` | Una foto cuadrada pequeña a la izquierda del plato, completa y sin recortes. Puede ser un archivo de `src/assets/carta/` o un enlace. Ver [Poner foto a un producto](#poner-foto-a-un-producto) | No |
+| `imagen: archivo.webp` o `imagen: https://…` | Una foto cuadrada pequeña a la izquierda del plato, completa y sin recortes. Al tocarla se abre en grande y se puede acercar. Puede ser un archivo de `src/assets/carta/` o un enlace. Ver [Poner foto a un producto](#poner-foto-a-un-producto) | No |
 | línea vacía | Nada: sirve para separar y que se lea bien | — |
 | `<!-- … -->` | Nada: son comentarios para quien edita | — |
 
@@ -93,7 +93,9 @@ Agrega o quita la estrella `★` después de `###`. (Si no tienes la ★ a mano,
 
 Cualquier plato, bebida o producto puede llevar una foto pequeña a su izquierda. Es ideal para el **empaque de las marcas de café** de Café Transilvania (Tierra Mágica, Chimba, Don Galo, Peligro Café, Gotanegra) o para una botella.
 
-1. Prepara la foto **cuadrada, de unos 600 × 600 px**, en WebP o JPG y de menos de 150 KB. Si es más grande no pasa nada: el sitio la reduce sola (el límite es 10 MB por archivo). Se muestra completa, sin recortes, dentro de un recuadro: blanco en Transilvania y oscuro en la carta de Jack House. Las fotos de producto sobre **fondo blanco** quedan perfectas en Transilvania.
+1. Prepara la foto **cuadrada, de unos 1200 × 1200 px**, en WebP o JPG y de menos de 300 KB. Ese tamaño es para que se vea nítida cuando alguien la abra para verla de cerca. Si es más grande no pasa nada: el sitio la reduce sola (el límite es 10 MB por archivo). Se muestra completa, sin recortes, dentro de un recuadro: blanco en Transilvania y oscuro en la carta de Jack House. Las fotos de producto sobre **fondo blanco** quedan perfectas en Transilvania.
+
+   **Ver de cerca:** cada foto lleva una lupa pequeña en la esquina. Al tocarla (o hacer clic) se abre en grande; otro toque acerca la imagen justo donde tocaste, arrastrando te mueves por ella y otro toque la aleja. Se cierra con la ×, tocando afuera o con Esc. Funciona en las dos cartas.
 2. Ponle un nombre simple (minúsculas y guiones): `tierra-magica.webp`.
 3. Súbela a la carpeta **`src/assets/carta/`**. En GitHub: abre la carpeta → **Add file → Upload files** → **Commit changes**.
 4. Debajo del plato, en la carta, agrega la línea:

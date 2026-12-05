@@ -15,12 +15,20 @@ const { seccion, numero } = Astro.props;
 // así una foto enorme no pesa en la página. Si el enlace no responde en ese momento, se usa tal cual
 // y, si tampoco carga en el navegador, se muestra «Imagen no disponible».
 const copias = new Map<string, Awaited<ReturnType<typeof getImage>>>();
+// Versión grande de cada foto, para verla de cerca al tocarla (máximo 1200 px; nunca se agranda).
+const grandes = new Map<string, string>();
 for (const p of seccion.platos) {
-  if (!p.imagen || !esEnlace(p.imagen) || copias.has(p.imagen)) continue;
+  if (!p.imagen || grandes.has(p.imagen)) continue;
+  if (!esEnlace(p.imagen)) {
+    grandes.set(p.imagen, (await getImage({ src: imagenCarta(p.imagen)!, width: 1200, format: 'webp' })).src);
+    continue;
+  }
   try {
     copias.set(p.imagen, await getImage({ src: p.imagen, inferSize: true, width: 240, widths: [120, 240], format: 'webp' }));
+    grandes.set(p.imagen, (await getImage({ src: p.imagen, inferSize: true, width: 1200, format: 'webp' })).src);
   } catch {
     console.warn(`[carta] No pude descargar la imagen de «${p.nombre}» (${p.imagen}). Se usará el enlace directo.`);
+    grandes.set(p.imagen, p.imagen);
   }
 }
 ---
@@ -39,7 +47,7 @@ for (const p of seccion.platos) {
       seccion.platos.map((p) => (
         <li class:list={['plato', { destacado: p.destacado, 'con-imagen': p.imagen }]}>
           {p.imagen && (
-            <div class="foto">
+            <button type="button" class="foto" data-grande={grandes.get(p.imagen)} data-titulo={p.nombre} aria-label={`Ver de cerca: ${p.nombre}`}>
               {esEnlace(p.imagen) ? (
                 <>
                   {/* Imagen de internet: si no carga, se cambia por «Imagen no disponible» (script abajo) */}
@@ -53,7 +61,8 @@ for (const p of seccion.platos) {
               ) : (
                 <Image src={imagenCarta(p.imagen)!} alt={p.nombre} width={240} widths={[120, 240]} sizes="6rem" />
               )}
-            </div>
+              <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5M10.5 8v5M8 10.5h5" /></svg>
+            </button>
           )}
           <div class="cuerpo">
           <div class="fila">
@@ -143,6 +152,13 @@ for (const p of seccion.platos) {
     align-items: start;
   }
   .foto {
+    position: relative;
+    display: block;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    cursor: zoom-in;
+    transition: border-color 0.2s;
     aspect-ratio: 1;
     padding: 0.35rem;
     background: var(--fondo-foto, rgb(241 230 210 / 0.05));
@@ -152,6 +168,32 @@ for (const p of seccion.platos) {
     width: 100%;
     height: 100%;
     object-fit: contain;
+  }
+  .foto:hover,
+  .foto:focus-visible {
+    border-color: var(--acento, var(--sangre-viva));
+  }
+  /* Lupa pequeña en la esquina: indica que la foto se puede ver de cerca */
+  .lupa {
+    position: absolute;
+    right: 0.2rem;
+    bottom: 0.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    padding: 0.15rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    background: var(--acento, var(--sangre-viva));
+    border-radius: 50%;
+    opacity: 0.85;
+  }
+  .foto.caida {
+    cursor: default;
+  }
+  .foto.caida .lupa {
+    display: none;
   }
   /* Respaldo para imágenes enlazadas: oculto hasta que la imagen falle */
   .foto :global(.reemplazo) {
@@ -238,8 +280,164 @@ for (const p of seccion.platos) {
 <script>
   // Si una imagen enlazada (https://…) no carga, se muestra «Imagen no disponible» en su lugar.
   document.querySelectorAll<HTMLImageElement>('img[data-enlazada]').forEach((img) => {
-    const caer = () => img.parentElement?.classList.add('caida');
+    const caer = () => {
+      const foto = img.closest<HTMLButtonElement>('.foto');
+      foto?.classList.add('caida');
+      if (foto) foto.disabled = true;
+    };
     if (img.complete && img.naturalWidth === 0 && img.currentSrc) caer();
     else img.addEventListener('error', caer, { once: true });
   });
+
+  // Visor: al tocar una foto se abre en grande. Un toque (o clic) acerca donde tocaste;
+  // arrastrando te mueves por la foto; otro toque la aleja. Esc, la × o tocar afuera cierran.
+  let visor: HTMLDialogElement | undefined;
+  function abrirVisor(src: string, titulo: string) {
+    if (!visor) {
+      visor = document.createElement('dialog');
+      visor.className = 'visor-foto';
+      visor.innerHTML =
+        '<button type="button" class="cerrar" aria-label="Cerrar">×</button>' +
+        '<figure><div class="lienzo"><img alt="" /></div><figcaption class="cap"></figcaption></figure>' +
+        '<p class="ayuda">Toca la foto para acercar · arrastra para moverte</p>';
+      document.body.append(visor);
+      const v = visor;
+      const lienzo = v.querySelector<HTMLDivElement>('.lienzo')!;
+      let inicio: { x: number; y: number } | null = null;
+      let movido = false;
+      const apuntar = (e: PointerEvent) => {
+        const r = lienzo.getBoundingClientRect();
+        const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+        const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+        lienzo.style.setProperty('--origen', `${x}% ${y}%`);
+      };
+      lienzo.addEventListener('pointerdown', (e) => {
+        inicio = { x: e.clientX, y: e.clientY };
+        movido = false;
+        lienzo.setPointerCapture(e.pointerId);
+      });
+      lienzo.addEventListener('pointermove', (e) => {
+        if (inicio && Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) > 6) movido = true;
+        if (lienzo.classList.contains('cerca') && (inicio || e.pointerType === 'mouse')) apuntar(e);
+      });
+      lienzo.addEventListener('pointerup', (e) => {
+        if (!movido) {
+          apuntar(e);
+          lienzo.classList.toggle('cerca');
+        }
+        inicio = null;
+      });
+      v.querySelector('.cerrar')!.addEventListener('click', () => v.close());
+      v.addEventListener('click', (e) => e.target === v && v.close());
+      v.addEventListener('close', () => {
+        lienzo.classList.remove('cerca');
+        v.querySelector('img')!.removeAttribute('src');
+      });
+    }
+    const img = visor.querySelector('img')!;
+    img.src = src;
+    img.alt = titulo;
+    visor.querySelector('figcaption')!.textContent = titulo;
+    visor.showModal();
+  }
+  document.querySelectorAll<HTMLButtonElement>('.foto[data-grande]').forEach((b) =>
+    b.addEventListener('click', () => abrirVisor(b.dataset.grande!, b.dataset.titulo ?? '')),
+  );
 </script>
+
+<style is:global>
+  /* Visor de fotos de la carta (lo crea el script de SeccionCarta) */
+  html:has(.visor-foto[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+  .visor-foto {
+    max-width: none;
+    max-height: none;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--hueso);
+    display: none;
+  }
+  .visor-foto[open] {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.8rem;
+  }
+  .visor-foto::backdrop {
+    background: rgb(8 5 5 / 0.92);
+  }
+  .visor-foto figure {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+  }
+  .visor-foto .lienzo {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgb(241 230 210 / 0.15);
+    box-shadow: 0 0 60px rgb(229 33 45 / 0.18);
+    cursor: zoom-in;
+    touch-action: manipulation;
+  }
+  .visor-foto .lienzo img {
+    display: block;
+    max-width: min(92vw, 1200px);
+    max-height: 72svh;
+    width: auto;
+    height: auto;
+    transform-origin: var(--origen, 50% 50%);
+    transition: transform 0.25s ease;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .visor-foto .lienzo.cerca {
+    cursor: zoom-out;
+    touch-action: none;
+  }
+  .visor-foto .lienzo.cerca img {
+    transform: scale(2.5);
+    transition: transform 0.25s ease, transform-origin 0.05s linear;
+  }
+  .visor-foto figcaption {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+  .visor-foto .ayuda {
+    margin: 0;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--ceniza);
+  }
+  .visor-foto .cerrar {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--hueso);
+    background: rgb(0 0 0 / 0.5);
+    border: 1px solid rgb(241 230 210 / 0.25);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .visor-foto .cerrar:hover,
+  .visor-foto .cerrar:focus-visible {
+    border-color: var(--sangre-viva);
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .visor-foto .lienzo img {
+      transition: none !important;
+    }
+  }
+</style>
