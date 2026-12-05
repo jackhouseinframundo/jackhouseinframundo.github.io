@@ -5,6 +5,10 @@ Sitio web de **Jack House**, antro cultural de Envigado, Antioquia.
 
 🔥 **https://jackhouseinframundo.github.io/**
 
+<p align="center"><a href="qr/"><img src="qr/qr-jackhouse-tarjeta.png" alt="Código QR de Jack House: escanea y desciende" width="280"></a></p>
+
+<p align="center"><b>Código QR de la web</b>, listo para imprimir: <a href="qr/">archivos y cómo usarlo</a>.</p>
+
 ---
 
 ## Quiero cambiar…
@@ -20,6 +24,7 @@ Sitio web de **Jack House**, antro cultural de Envigado, Antioquia.
 | 🖼️ **Una foto** | La carpeta `src/assets/` (mismo nombre de archivo) | [Guía de imágenes](docs/IMAGENES.md) |
 | ✍️ **Un título o una frase de la página** | Búscala en `src/pages/` | [Mapa del sitio](docs/MAPA.md) |
 | 🗺️ **Saber qué archivo maneja cada parte** | — | [Mapa del sitio](docs/MAPA.md) |
+| 🔳 **El código QR** (o uno para la carta) | La carpeta [`qr/`](qr/) | [Cómo usarlo y crear otros](qr/LEEME.md) |
 
 **Lo más fácil:** edita desde GitHub. Abre el archivo, pulsa el lápiz ✏️, haz el cambio y dale a **Commit changes**. La web se actualiza sola en unos 2 minutos.
 

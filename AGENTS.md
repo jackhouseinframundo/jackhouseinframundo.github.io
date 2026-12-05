@@ -34,6 +34,7 @@ Requiere Node ≥ 22.23.4.
 | Componentes | `src/components/` | Encabezado, Pie, PuertaEdad, Horario, Brasas, Ornamento, SeccionCarta |
 | Estilos globales y tokens | `src/styles/global.css` | |
 | Imágenes | `src/assets/{fotos,afiches,marcas,carta}` | Siempre con `<Image>` de `astro:assets`. `carta/` = fotos opcionales de productos, referenciadas con `imagen:` en `contenido/*.md` (también acepta enlaces `https://`, que usan `<img>` con respaldo «Imagen no disponible»). |
+| Código QR | `qr/` | Tarjeta e imagen del QR de la web y el programa que los genera (`qr/generar-qr.mjs`, instrucciones en `qr/LEEME.md`). No forma parte del sitio publicado. Si tocas el diseño, verifica que se escanee. |
 | Publicación | `.github/workflows/deploy.yml` | `SITE_URL` y `BASE_PATH` se calculan del nombre del repo. |
 
 **Mapa detallado, sección por sección:** `docs/MAPA.md`. Imágenes y tamaños: `docs/IMAGENES.md`. Diseño y voz: `docs/DISENO.md`.
