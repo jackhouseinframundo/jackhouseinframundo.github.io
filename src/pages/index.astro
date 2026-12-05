@@ -53,7 +53,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
   <!-- ═════════ SUPERFICIE ═════════ -->
   <section class="hero" aria-labelledby="hero-titulo">
     <div class="hero-fondo" aria-hidden="true">
-      <Image src={fondoHero} alt="" widths={[640, 1080, 1440]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Image src={fondoHero} alt="" width={1440} widths={[640, 1080, 1440]} sizes="100vw" loading="eager" fetchpriority="high" />
     </div>
     <div class="hero-fuego" aria-hidden="true"></div>
     <Brasas densidad={90} />
@@ -62,7 +62,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       <p class="cap kicker entrada">Envigado · desde {sitio.desde}</p>
       <h1 id="hero-titulo" class="sr-only">Jack House — Antro Cultural Inframundo, Envigado</h1>
       <div class="escudo entrada" style="--retraso:.15s">
-        <Image src={escudo} alt="Escudo de Jack House: una casa victoriana en llamas" widths={[360, 560, 800]} sizes="(max-width: 600px) 70vw, 26rem" loading="eager" />
+        <Image src={escudo} alt="Escudo de Jack House: una casa victoriana en llamas" width={800} widths={[360, 560, 800]} sizes="(max-width: 600px) 70vw, 26rem" loading="eager" />
       </div>
       <ul class="gotica conceptos entrada" style="--retraso:.35s">{[0, 2].map((i) => <li><span>{sitio.conceptos[i]}</span><span>{sitio.conceptos[i + 1]}</span></li>)}</ul>
       <div class="acciones entrada" style="--retraso:.5s">
@@ -96,9 +96,9 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         </ul>
       </div>
       <div class="collage" aria-label="Fotos del interior">
-        <figure class="c1 revelar"><Image src={interiorVampiros} alt="Pared con retratos de Drácula y Vlad Tepes, velas rojas y cadenas" widths={[480, 800]} sizes="(max-width: 900px) 60vw, 26rem" /></figure>
-        <figure class="c2 revelar" style="--retraso:.15s"><Image src={interiorAtaud} alt="Florero en forma de ataúd con una rosa marchita sobre un libro" widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
-        <figure class="c3 revelar" style="--retraso:.3s"><Image src={interiorAltar} alt="Altar con una pintura roja iluminada por luces de neón" widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
+        <figure class="c1 revelar"><Image src={interiorVampiros} alt="Pared con retratos de Drácula y Vlad Tepes, velas rojas y cadenas" width={800} widths={[480, 800]} sizes="(max-width: 900px) 60vw, 26rem" /></figure>
+        <figure class="c2 revelar" style="--retraso:.15s"><Image src={interiorAtaud} alt="Florero en forma de ataúd con una rosa marchita sobre un libro" width={600} widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
+        <figure class="c3 revelar" style="--retraso:.3s"><Image src={interiorAltar} alt="Altar con una pintura roja iluminada por luces de neón" width={600} widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
       </div>
     </div>
   </section>
@@ -121,7 +121,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
           firmas.map(({ p, img, alt, pos }, i) => (
             <li class="firma revelar" style={`--retraso:${i * 0.1}s`}>
               <div class="foto">
-                <Image src={img} alt={alt} style={pos ? `object-position:${pos}` : undefined} widths={[400, 700]} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 18rem" />
+                <Image src={img} alt={alt} style={pos ? `object-position:${pos}` : undefined} width={700} widths={[400, 700]} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 18rem" />
               </div>
               <div class="info">
                 <h3 class="gotica">{p.nombre}</h3>
@@ -163,15 +163,15 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <a class="boton boton--fantasma revelar" href={url('carta/#cocteles')}>Toda la barra</a>
       </div>
       <div class="collage collage-barra">
-        <figure class="c1 revelar"><Image src={tragoCopas} alt="Copas de vino tinto entre velas y calaveras" widths={[480, 800]} sizes="(max-width: 900px) 60vw, 26rem" /></figure>
-        <figure class="c2 revelar" style="--retraso:.15s"><Image src={tragoMartini} alt="Cóctel en copa de martini junto a una vela y un libro de Stephen King" widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
+        <figure class="c1 revelar"><Image src={tragoCopas} alt="Copas de vino tinto entre velas y calaveras" width={800} widths={[480, 800]} sizes="(max-width: 900px) 60vw, 26rem" /></figure>
+        <figure class="c2 revelar" style="--retraso:.15s"><Image src={tragoMartini} alt="Cóctel en copa de martini junto a una vela y un libro de Stephen King" width={600} widths={[360, 600]} sizes="(max-width: 900px) 40vw, 18rem" /></figure>
       </div>
     </div>
 
     <div class="contenedor">
       <article class="vampirica revelar">
         <div class="vampirica-foto">
-          <Image src={vampiricaBotellas} alt="Botellas de cerveza Vampírica Bitch junto a una vela roja" widths={[480, 800]} sizes="(max-width: 800px) 90vw, 30rem" />
+          <Image src={vampiricaBotellas} alt="Botellas de cerveza Vampírica Bitch junto a una vela roja" width={800} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 30rem" />
         </div>
         <div class="vampirica-texto">
           <p class="cap">Cerveza de la casa · Bukowski Beer</p>
@@ -198,7 +198,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
           <article class="evento revelar" data-fecha={ev.fecha}>
             {ev.afiche && (
               <div class="evento-afiche">
-                <Image src={aficheDe(ev.afiche)!} alt={`Afiche de ${ev.titulo}`} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 26rem" />
+                <Image src={aficheDe(ev.afiche)!} alt={`Afiche de ${ev.titulo}`} width={800} widths={[480, 800]} sizes="(max-width: 800px) 90vw, 26rem" />
               </div>
             )}
             <div class="evento-texto">
@@ -222,10 +222,10 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
       <p class="sin-eventos revelar" data-sin-eventos hidden>El próximo ritual aún no tiene fecha. Se anuncia primero en <a href={sitio.instagram} target="_blank" rel="noopener">@jackhouseinframundo</a>.</p>
 
       <div class="almas" aria-label="Las almas del antro">
-        <figure class="revelar"><Image src={genteBarra} alt="Mujer gótica sentada en la barra" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
-        <figure class="revelar" style="--retraso:.1s"><Image src={genteAmigas} alt="Dos amigas posando en el antro" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
-        <figure class="revelar" style="--retraso:.2s"><Image src={genteCuero} alt="Mujer de cuero y medias de red frente al letrero de Jack House" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
-        <figure class="revelar" style="--retraso:.3s"><Image src={genteSombra} alt="Retrato en penumbra con luz roja" widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+        <figure class="revelar"><Image src={genteBarra} alt="Mujer gótica sentada en la barra" width={560} widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+        <figure class="revelar" style="--retraso:.1s"><Image src={genteAmigas} alt="Dos amigas posando en el antro" width={560} widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+        <figure class="revelar" style="--retraso:.2s"><Image src={genteCuero} alt="Mujer de cuero y medias de red frente al letrero de Jack House" width={560} widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
+        <figure class="revelar" style="--retraso:.3s"><Image src={genteSombra} alt="Retrato en penumbra con luz roja" width={560} widths={[320, 560]} sizes="(max-width: 700px) 45vw, 18rem" /></figure>
       </div>
     </div>
   </section>
@@ -292,7 +292,7 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
             <li class:list={['dominio', `dominio--${d.id}`, 'revelar']} style={`--retraso:${i * 0.08}s`}>
               <a href={d.interno ? url(d.href) : d.href} target={d.interno ? undefined : '_blank'} rel={d.interno ? undefined : 'noopener'}>
                 <div class="logo">
-                  <Image src={logos[d.logo as keyof typeof logos]} alt="" widths={[320, 560]} sizes="(max-width: 700px) 80vw, 16rem" />
+                  <Image src={logos[d.logo as keyof typeof logos]} alt="" width={560} widths={[320, 560]} sizes="(max-width: 700px) 80vw, 16rem" />
                 </div>
                 <p class="cap rol">{d.rol}</p>
                 <h3 class="gotica">{d.nombre}</h3>

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Ornamento from './Ornamento.astro';
 import ImagenNoDisponible from './ImagenNoDisponible.astro';
 import { precio, imagenCarta, type Seccion } from '../data/carta';
@@ -10,6 +10,19 @@ interface Props {
   numero?: string;
 }
 const { seccion, numero } = Astro.props;
+
+// Imágenes enlazadas (https://…): al construir el sitio se descargan y se reducen como las locales,
+// así una foto enorme no pesa en la página. Si el enlace no responde en ese momento, se usa tal cual
+// y, si tampoco carga en el navegador, se muestra «Imagen no disponible».
+const copias = new Map<string, Awaited<ReturnType<typeof getImage>>>();
+for (const p of seccion.platos) {
+  if (!p.imagen || !esEnlace(p.imagen) || copias.has(p.imagen)) continue;
+  try {
+    copias.set(p.imagen, await getImage({ src: p.imagen, inferSize: true, width: 240, widths: [120, 240], format: 'webp' }));
+  } catch {
+    console.warn(`[carta] No pude descargar la imagen de «${p.nombre}» (${p.imagen}). Se usará el enlace directo.`);
+  }
+}
 ---
 
 <section class="seccion-carta" id={seccion.id} aria-labelledby={`t-${seccion.id}`}>
@@ -30,11 +43,15 @@ const { seccion, numero } = Astro.props;
               {esEnlace(p.imagen) ? (
                 <>
                   {/* Imagen de internet: si no carga, se cambia por «Imagen no disponible» (script abajo) */}
-                  <img src={p.imagen} alt={p.nombre} loading="lazy" decoding="async" referrerpolicy="no-referrer" data-enlazada />
+                  {copias.has(p.imagen) ? (
+                    <img src={copias.get(p.imagen)!.src} srcset={copias.get(p.imagen)!.srcSet.attribute} sizes="6rem" alt={p.nombre} loading="lazy" decoding="async" data-enlazada />
+                  ) : (
+                    <img src={p.imagen} alt={p.nombre} loading="lazy" decoding="async" referrerpolicy="no-referrer" data-enlazada />
+                  )}
                   <ImagenNoDisponible class="reemplazo" />
                 </>
               ) : (
-                <Image src={imagenCarta(p.imagen)!} alt={p.nombre} widths={[120, 240]} sizes="6rem" />
+                <Image src={imagenCarta(p.imagen)!} alt={p.nombre} width={240} widths={[120, 240]} sizes="6rem" />
               )}
             </div>
           )}

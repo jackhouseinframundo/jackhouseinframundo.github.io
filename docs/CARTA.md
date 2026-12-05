@@ -93,7 +93,7 @@ Agrega o quita la estrella `★` después de `###`. (Si no tienes la ★ a mano,
 
 Cualquier plato, bebida o producto puede llevar una foto pequeña a su izquierda. Es ideal para el **empaque de las marcas de café** de Café Transilvania (Tierra Mágica, Chimba, Don Galo, Peligro Café, Gotanegra) o para una botella.
 
-1. Prepara la foto **cuadrada, de unos 600 × 600 px**, en WebP o JPG y de menos de 150 KB. Se muestra completa, sin recortes, dentro de un recuadro: blanco en Transilvania y oscuro en la carta de Jack House. Las fotos de producto sobre **fondo blanco** quedan perfectas en Transilvania.
+1. Prepara la foto **cuadrada, de unos 600 × 600 px**, en WebP o JPG y de menos de 150 KB. Si es más grande no pasa nada: el sitio la reduce sola (el límite es 10 MB por archivo). Se muestra completa, sin recortes, dentro de un recuadro: blanco en Transilvania y oscuro en la carta de Jack House. Las fotos de producto sobre **fondo blanco** quedan perfectas en Transilvania.
 2. Ponle un nombre simple (minúsculas y guiones): `tierra-magica.webp`.
 3. Súbela a la carpeta **`src/assets/carta/`**. En GitHub: abre la carpeta → **Add file → Upload files** → **Commit changes**.
 4. Debajo del plato, en la carta, agrega la línea:
@@ -116,6 +116,7 @@ imagen: https://tienda-de-la-marca.com/fotos/tierra-magica.jpg
 
 - El enlace debe empezar por **`https://`** y llevar **directo a la imagen** (al abrirlo se ve solo la foto, no una página). En el navegador: clic derecho sobre la foto → **Copiar dirección de imagen**.
 - Si escribes `www.…` sin `https://`, la publicación se detiene y te lo avisa.
+- No importa si la imagen enlazada es enorme: al publicar, el sitio la descarga y la reduce como si la hubieras subido.
 - **Riesgo:** esa imagen no es tuya. Si la otra página la borra, la mueve o cae, la web muestra en su lugar un recuadro con un marco agrietado y el texto **«Imagen no disponible»**. Nada se rompe, pero se nota. Para algo permanente, mejor sube el archivo a `src/assets/carta/`.
 - Instagram, Facebook y Google Drive no sirven: sus enlaces caducan o no llevan a la imagen sola.
 

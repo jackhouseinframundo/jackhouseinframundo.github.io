@@ -23,7 +23,7 @@ Solo se aceptan esas líneas. Cualquier otra cosa detiene el build con un mensaj
 ## Pasos para un evento nuevo
 
 1. **Afiche** (si lo hay):
-   - Conviértelo a WebP, unos 1440 px de ancho y menos de 500 KB. Con `sharp`, que ya está instalado:
+   - Conviértelo a WebP, unos 1440 px de ancho y menos de 500 KB (límite duro: 10 MB). Con `sharp`, que ya está instalado:
      ```sh
      node -e "require('sharp')(process.argv[1]).resize({width:1440,withoutEnlargement:true}).webp({quality:80}).toFile(process.argv[2])" ORIGEN.jpg src/assets/afiches/nombre-del-evento.webp
      ```

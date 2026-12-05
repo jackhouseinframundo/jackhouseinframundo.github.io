@@ -10,9 +10,12 @@ Todo lo que hay que saber para cambiar o agregar fotos sin que la página se vea
 2. **Formato:** `.webp` es el preferido. También sirven `.jpg`, `.png` y `.avif`, pero si cambias la extensión, también hay que cambiar el nombre en el código (ver [más abajo](#cambiar-la-extensión-o-el-nombre-de-una-foto)).
 3. **Tamaño:** el lado largo, entre **1440 y 2000 píxeles**. Más grande no sirve de nada y hace más lenta la publicación.
 4. **Peso:** idealmente **menos de 400 KB** por foto. Para convertir y comprimir gratis: [squoosh.app](https://squoosh.app) → formato WebP, calidad 75–80.
-5. **Orientación:** respeta la del cuadro de la tabla de abajo (vertical, cuadrada…). La web recorta la foto para llenar su espacio, así que **lo importante debe ir al centro**.
+5. **Límite:** ninguna imagen puede pesar más de **10 MB**. Si pesa más, la publicación se detiene y el aviso dice cuál es. Hasta ese límite, cualquier foto se ve bien aunque sea enorme (ver abajo).
+6. **Orientación:** respeta la del cuadro de la tabla de abajo (vertical, cuadrada…). La web recorta la foto para llenar su espacio, así que **lo importante debe ir al centro**.
 
-> Al publicar, el sitio genera solo varias versiones de cada foto (pequeña, mediana, grande) y cada teléfono descarga la que necesita. Por eso conviene subir **una buena versión grande** y no varias.
+> Al publicar, el sitio genera solo varias versiones de cada foto (pequeña, mediana, grande), **nunca más grandes que el espacio donde se muestran**, y cada teléfono descarga la que necesita. Por eso conviene subir **una buena versión grande** y no varias.
+>
+> **¿Y si alguien sube una foto tamaño afiche?** Se ve bien igual: el sitio la reduce sola. Por ejemplo, una foto de 5000 × 7000 px para la carta termina pesando unos 25 KB en la página. Lo único que se pierde es tiempo: la publicación tarda más y el archivo grande queda guardado en el proyecto. Por eso las recomendaciones de abajo y el límite de 10 MB.
 
 ---
 
@@ -85,7 +88,7 @@ Logos con fondo **negro o transparente**: la caja es negra.
 
 | Archivo | Dónde sale | Proporción | Tamaño recomendado | Notas |
 |---|---|---|---|---|
-| `src/assets/carta/*.webp` | A la izquierda de un plato o producto, en `/carta/` o `/transilvania/` (96 px; 72 px en celular) | **Cuadrado** (la foto se muestra completa, sin recortes) | **600 × 600**, < 150 KB | Se activa con la línea `imagen: archivo.webp` debajo del plato en `contenido/*.md` (ver [CARTA.md](CARTA.md#poner-foto-a-un-producto)). Recuadro blanco en Transilvania; usa fotos de empaque sobre **fondo blanco**. También acepta un enlace `https://…`: si deja de cargar, se muestra el recuadro «Imagen no disponible» (`src/components/ImagenNoDisponible.astro`). Hoy no hay ninguna. |
+| `src/assets/carta/*.webp` | A la izquierda de un plato o producto, en `/carta/` o `/transilvania/` (96 px; 72 px en celular) | **Cuadrado** (la foto se muestra completa, sin recortes) | **600 × 600**, < 150 KB | Se activa con la línea `imagen: archivo.webp` debajo del plato en `contenido/*.md` (ver [CARTA.md](CARTA.md#poner-foto-a-un-producto)). Recuadro blanco en Transilvania; usa fotos de empaque sobre **fondo blanco**. También acepta un enlace `https://…`: al publicar, la imagen enlazada se descarga y se reduce igual que las subidas; si no se puede descargar o deja de cargar, se muestra el recuadro «Imagen no disponible» (`src/components/ImagenNoDisponible.astro`). Hoy no hay ninguna. |
 
 ### Fotos de reserva (no se usan hoy)
 
@@ -127,7 +130,8 @@ Los espacios más grandes de la web miden como máximo **unos 900 píxeles** en 
 
 | Si subes… | Pasa esto |
 |---|---|
-| Una foto de 4000 px y 8 MB | Funciona, pero la publicación tarda más y el repositorio pesa más sin ninguna ventaja. Redúcela antes. |
+| Una foto de 4000 px y 8 MB | Se ve bien (el sitio la reduce sola), pero la publicación tarda más y el repositorio pesa más sin ninguna ventaja. Mejor redúcela antes. |
+| Una foto de más de 10 MB | **La publicación se detiene** con el aviso «La imagen pesa … MB y el límite es 10 MB». Redúcela y vuelve a subirla. La web anterior sigue en línea mientras tanto. |
 | Una foto de 600 px | Se verá borrosa en pantallas grandes. |
 | Una foto horizontal donde el espacio es vertical | Se recortan los lados; puede perderse lo importante. |
 | Un PNG con fondo blanco para un logo | Se verá un recuadro blanco sobre el fondo negro. Usa fondo negro o transparente. |

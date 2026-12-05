@@ -39,7 +39,7 @@ Debajo de cada evento, el botón **«Reserva tu lugar»** lleva al WhatsApp de r
 
 ## Paso a paso: un evento nuevo
 
-1. **Prepara el afiche**: vertical (3 : 4 es lo ideal), unos **1440 px de ancho**, en WebP o JPG, de menos de 500 KB ([squoosh.app](https://squoosh.app) lo convierte). Se muestra completo, sin recortes, un poco inclinado y con sombra roja.
+1. **Prepara el afiche**: vertical (3 : 4 es lo ideal), unos **1440 px de ancho**, en WebP o JPG, de menos de 500 KB ([squoosh.app](https://squoosh.app) lo convierte). Si pesa más, el sitio lo reduce solo, pero el límite es 10 MB por archivo. Se muestra completo, sin recortes, un poco inclinado y con sombra roja.
 2. **Ponle un nombre simple**: minúsculas y guiones, sin espacios ni tildes. Ejemplo: `noche-de-brujas.webp`.
 3. **Súbelo** a `src/assets/afiches/`. En GitHub: abre esa carpeta → **Add file → Upload files** → **Commit changes**.
 4. **Escribe el evento** en `contenido/eventos.md` (en GitHub: abre el archivo → lápiz ✏️):

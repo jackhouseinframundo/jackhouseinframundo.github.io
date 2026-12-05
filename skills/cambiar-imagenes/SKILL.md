@@ -12,6 +12,8 @@ Antes de empezar, lee `docs/IMAGENES.md`: tiene la tabla de **cada espacio** con
 - Las imágenes de contenido van en `src/assets/` (`fotos/`, `afiches/`, `marcas/`). Astro las optimiza al construir con `<Image>` de `astro:assets`, así que **no las pongas en `public/`**.
 - Solo `public/og.jpg` (1200 × 630) y `public/favicon.svg` se publican tal cual.
 - Formato preferido: **WebP**. Lado largo de 1440 a 1920 px. Idealmente menos de 400 KB (menos de 500 KB en afiches).
+- **Límite: 10 MB por archivo** en `src/assets/` (lo revisa `astro.config.mjs`; el build se detiene si se supera). Por debajo del límite el sitio reduce cualquier foto sola, pero conviértela igual: publicar es más rápido y el repo pesa menos.
+- Cada `<Image>` lleva `width` igual al mayor de sus `widths` (así nunca se publica el original a tamaño completo).
 - El logo del escudo (`marcas/jackhouse-escudo.webp`) **debe tener transparencia**.
 - Los logos de dominios necesitan fondo negro o transparente (la caja es negra y cuadrada).
 - Respeta la proporción del espacio, porque la foto se recorta con `object-fit: cover`. Si el motivo queda mal encuadrado, ajusta `object-position`; el ejemplo es `pos` en la lista `firmas` de `src/pages/index.astro`.

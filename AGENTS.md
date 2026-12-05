@@ -55,7 +55,7 @@ Antes de una tarea de estos tipos, **lee el `SKILL.md` correspondiente y síguel
 1. **No publiques sin permiso.** `git push` a `main` pone el cambio en línea para todo el mundo. Haz commit local y pregunta.
 2. **Verifica siempre** con `npm run check` y `npm run build`. Si hay navegador, revisa también en escritorio y en 375 px de ancho.
 3. **Enlaces internos:** usa `url()` o `base` de `src/lib/url.ts`, nunca rutas escritas a mano que empiecen con `/`. Así el sitio funciona con dominio propio o en un subdirectorio. `trailingSlash: 'always'`.
-4. **Imágenes:** en `src/assets/` y con `<Image>` (con `widths` y `sizes`), salvo `public/og.jpg` y `public/favicon.svg`. Siempre con `alt` descriptivo, o `alt=""` si son decorativas.
+4. **Imágenes:** en `src/assets/` y con `<Image>` (con `widths`, `sizes` y `width` igual al mayor de los `widths`, para que nunca se publique el original a tamaño completo), salvo `public/og.jpg` y `public/favicon.svg`. Siempre con `alt` descriptivo, o `alt=""` si son decorativas. Límite: 10 MB por archivo (`astro.config.mjs` detiene el build si se supera).
 5. **No rompas los ids:** las secciones `{#id}` de la carta y los ids de la portada (`#antro`, `#cocina`, `#barra`, `#rituales`, `#reglas`, `#manifiesto`, `#dominios`, `#visitanos`) se usan en enlaces.
 6. **Voz:** lee `docs/DISENO.md#voz-y-tono` antes de escribir textos. Goth Gore, dramático y poético, en tú. Nunca presentes lo oscuro como «raro». Hay frases que son de Jack House y no se reescriben sin pedirlo.
 7. **No inventes datos de negocio:** precios, horarios, direcciones, bandas o ingredientes. Si falta un dato, pregunta. Si propones un texto, dilo.
