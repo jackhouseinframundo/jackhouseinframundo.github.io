@@ -33,8 +33,7 @@ Si algo queda mal, la publicación se detiene en GitHub (❌ en Actions) y la we
 | `ubicacion` | Dirección visible | Sección Visítanos | `'Calle de la Buena Mesa · Envigado, Antioquia'` |
 | `mapa` | Enlace de Google Maps | Botón «Cómo llegar» | Pega el enlace de «Compartir» en Google Maps |
 | `whatsapp` | Número para reservas: **57 + número, sin espacios ni +** | Todos los botones «Reservar» | `'573028306385'` |
-| `instagram` | Perfil de Instagram | Pie, aviso de eventos | |
-| `instagramDM` | Chat de Instagram | Plan B de «Reservar» si `whatsapp` queda vacío `''` | |
+| `instagramUsuario` | Usuario de Instagram de Jack House, **sin @** (hoy `jack_house_antro`). Con él se arman solos el enlace al perfil (pie, aviso de eventos, ficha para Google), el @ que se ve en la página y el chat de Instagram (plan B de «Reservar» si `whatsapp` queda vacío `''`). | Pie, aviso de eventos, Reservar | Si cambia la cuenta, **solo se cambia aquí**. |
 
 > **Mensaje de reserva:** el texto que llega escrito al abrir WhatsApp («Hola Jack House, quiero reservar en el Inframundo.») está justo debajo, en `reservarHref`.
 

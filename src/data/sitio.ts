@@ -21,8 +21,14 @@ export const sitio = {
   mapa: 'https://www.google.com/maps/search/?api=1&query=Jack+House+Antro+Cultural+Envigado',
   // WhatsApp de reservas (formato 57XXXXXXXXXX). Vacío = los botones de reservar van al DM de Instagram.
   whatsapp: '573028306385',
-  instagram: 'https://www.instagram.com/jackhouseinframundo/',
-  instagramDM: 'https://ig.me/m/jackhouseinframundo',
+  // Usuario de Instagram de Jack House, sin @. Si cambia, basta con cambiarlo aquí: todos los enlaces y textos lo usan.
+  instagramUsuario: 'jack_house_antro',
+  get instagram() {
+    return `https://www.instagram.com/${this.instagramUsuario}/`;
+  },
+  get instagramDM() {
+    return `https://ig.me/m/${this.instagramUsuario}`;
+  },
 };
 
 export const reservarHref = sitio.whatsapp

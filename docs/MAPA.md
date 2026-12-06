@@ -98,7 +98,7 @@ Todo en `src/components/Encabezado.astro` (está fuera de la etiqueta `<header>`
 | 📝 | «Jack House» + conceptos («Antro cultural · Cultura oscura · Alternativa · Emergente») | conceptos en `src/data/sitio.ts` → `conceptos` |
 | 📝 | «Aquí la oscuridad es hogar.» | `src/components/Pie.astro` |
 | 🔗 | Enlaces: La carta · Café Transilvania · Manifiesto · Horario y ubicación | `src/components/Pie.astro` |
-| 🔗 | Botón «Reservar» y @jackhouseinframundo | `src/data/sitio.ts` → `whatsapp`, `instagram` |
+| 🔗 | Botón «Reservar» y @jack_house_antro | `src/data/sitio.ts` → `whatsapp`, `instagram` |
 | 📝 | Aviso legal de alcohol y año (el año se pone solo) | `src/components/Pie.astro` |
 | 📝 | «Universo creado con Niño Muerto Company» | `src/components/Pie.astro` |
 | 🖼️ | Línea de alambre de púas arriba del pie | dibujo SVG en `src/components/Ornamento.astro` (tipo `puas`) |
@@ -183,7 +183,7 @@ Archivo: **`src/pages/index.astro`**. Las secciones van en este orden de arriba 
 | 🖼️ | Afiche del evento (inclinado, con sombra roja) | `src/assets/afiches/` (el nombre se pone en `eventos.md`) |
 | 🔗 | Botón «Reserva tu lugar» → WhatsApp | `sitio.ts` → `whatsapp` |
 | ⚙️ | El evento desaparece al día siguiente de su fecha (hora de Colombia) | `index.astro` (script al final) |
-| 📝 | Si no hay eventos: «El próximo ritual aún no tiene fecha. Se anuncia primero en @jackhouseinframundo.» | `index.astro` (clase `sin-eventos`) |
+| 📝 | Si no hay eventos: «El próximo ritual aún no tiene fecha. Se anuncia primero en @jack_house_antro.» | `index.astro` (clase `sin-eventos`) |
 | 🖼️ | Franja de 4 fotos de gente («las almas del antro») | `gente-barra.webp`, `gente-amigas.webp`, `gente-cuero.webp`, `gente-sombra.webp` en `src/assets/fotos/` |
 
 ### Círculo V · Antes de venir (`#reglas`)

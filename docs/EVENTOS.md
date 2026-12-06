@@ -31,7 +31,7 @@ Debajo de cada evento, el botón **«Reserva tu lugar»** lleva al WhatsApp de r
 
 - **Al día siguiente de la fecha, el evento desaparece de la web** (con la hora de Colombia). No hay que borrarlo.
 - Si hay varios eventos, se muestran **en orden de fecha**.
-- Si no queda ninguno vigente, la sección dice: *«El próximo ritual aún no tiene fecha. Se anuncia primero en @jackhouseinframundo.»*
+- Si no queda ninguno vigente, la sección dice: *«El próximo ritual aún no tiene fecha. Se anuncia primero en @jack_house_antro.»*
 
 > Detalle técnico: el evento vencido se quita apenas se abre la página, aunque el sitio no se haya vuelto a publicar.
 
