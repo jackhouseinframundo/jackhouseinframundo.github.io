@@ -16,7 +16,6 @@ import interiorAltar from '../assets/fotos/interior-altar.webp';
 import platoCostillas from '../assets/fotos/plato-costillas.webp';
 import platoSolomito from '../assets/fotos/plato-solomito.webp';
 import platoCarne from '../assets/fotos/plato-carne.webp';
-import aficheRamen from '../assets/fotos/afiche-ramen.webp';
 import tragoCopas from '../assets/fotos/trago-copas.webp';
 import tragoMartini from '../assets/fotos/trago-martini.webp';
 import vampiricaBotellas from '../assets/fotos/vampirica-botellas.webp';
@@ -39,7 +38,6 @@ const firmas = [
   { nombre: 'Costillas del diablo', img: platoCostillas, alt: 'Comensal con un plato de costillas en el antro', pos: '50% 88%' },
   { nombre: 'Solomito antro', img: platoSolomito, alt: 'Solomito en cocción lenta cortado, con papas' },
   { nombre: 'Chata parrillera', img: platoCarne, alt: 'Corte de res sellado a la parrilla' },
-  { nombre: 'Texas Chainsaw Ramen', img: aficheRamen, alt: 'Afiche del Texas Chainsaw Ramen' },
 ].flatMap((f) => {
   const p = plato(f.nombre);
   return p ? [{ ...f, p }] : [];
@@ -116,12 +114,12 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
         <p class="intro revelar">Costillas que pasan de 14 a 16 horas en el fuego, codillo de 12 a 14, salsas de bourbon y madera de Jack N°7. Aquí la carne se rinde despacio.</p>
       </header>
 
-      <ul class="firmas">
+      <ul class="firmas" style={`--columnas:${Math.min(firmas.length, 4)}`}>
         {
           firmas.map(({ p, img, alt, pos }, i) => (
             <li class="firma revelar" style={`--retraso:${i * 0.1}s`}>
               <div class="foto">
-                <Image src={img} alt={alt} style={pos ? `object-position:${pos}` : undefined} width={700} widths={[400, 700]} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 18rem" />
+                <Image src={img} alt={alt} style={pos ? `object-position:${pos}` : undefined} width={700} widths={[400, 700]} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 24rem" />
               </div>
               <div class="info">
                 <h3 class="gotica">{p.nombre}</h3>
@@ -591,7 +589,8 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     padding: 0;
     margin: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    /* Tantas columnas como platos firma (máximo 4): con 3 no queda un hueco */
+    grid-template-columns: repeat(var(--columnas, 4), 1fr);
     gap: 1.5rem;
   }
   .firma {
@@ -994,6 +993,12 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     .lista-dominios {
       grid-template-columns: repeat(2, 1fr);
     }
+    /* Si los platos firma son impares, el último va centrado y no deja un hueco */
+    .firma:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc(50% - 0.75rem);
+    }
   }
   @media (max-width: 900px) {
     .dos-columnas,
@@ -1016,6 +1021,9 @@ const romanos = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
     .firmas,
     .lista-dominios {
       grid-template-columns: 1fr;
+    }
+    .firma:last-child:nth-child(odd) {
+      width: auto;
     }
     .almas {
       grid-template-columns: repeat(2, 1fr);

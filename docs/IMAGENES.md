@@ -42,14 +42,13 @@ Todo lo que hay que saber para cambiar o agregar fotos sin que la página se vea
 
 Las tres tienen bordes finos y se acercan un poco al pasar el mouse. Fotos **verticales 3 : 4** funcionan bien en los tres espacios.
 
-### Círculo II · La Cocina (4 tarjetas de platos)
+### Círculo II · La Cocina (3 tarjetas de platos)
 
 | Archivo | Plato | Proporción | Tamaño recomendado | Notas |
 |---|---|---|---|---|
 | `fotos/plato-costillas.webp` | Costillas del diablo | **4 : 5** vertical | 1200 × 1500 (actual: 640 × 1136, **pequeña: conviene reemplazarla**) | Hoy se encuadra hacia abajo (`pos: '50% 88%'` en `index.astro`). Con una foto nueva, borrar ese `pos` si el plato queda centrado. |
 | `fotos/plato-solomito.webp` | Solomito antro (también fondo de la portada de la carta) | **4 : 5** | 1440 × 1440 o 1200 × 1500 | |
 | `fotos/plato-carne.webp` | Chata parrillera | **4 : 5** | 1440 × 1440 o 1200 × 1500 | |
-| `fotos/afiche-ramen.webp` | Texas Chainsaw Ramen | **4 : 5** | 1440 × 1920 | Es un afiche: se recorta arriba y abajo. |
 
 ### Círculo III · La Barra
 

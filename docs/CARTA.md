@@ -147,7 +147,7 @@ Cambia el texto después de `##`, pero **deja el `{#id}` igual**: otras partes d
 | En la carta | Se usa en la portada | Qué pasa si lo cambias |
 |---|---|---|
 | Sección `{#cocteles}` | La cinta roja de cócteles y la lista de los **primeros 5** de «La Barra» | Si cambias el id, la cinta y la lista quedan vacías. El orden de los cócteles decide cuáles 5 se ven. |
-| Platos «Costillas del diablo», «Solomito antro», «Chata parrillera», «Texas Chainsaw Ramen» | Las 4 tarjetas de «La Cocina de Lecter», con foto y precio | El precio y la porción se actualizan solos. Si **renombras o borras** uno, su tarjeta desaparece. Para elegir otros platos firma, edita la lista `firmas` en `src/pages/index.astro` (y su foto). |
+| Platos «Costillas del diablo», «Solomito antro», «Chata parrillera» | Las 3 tarjetas de «La Cocina de Lecter», con foto y precio (la cuadrícula se ajusta sola si son 2, 3 o 4) | El precio y la porción se actualizan solos. Si **renombras o borras** uno, su tarjeta desaparece. Para elegir otros platos firma, edita la lista `firmas` en `src/pages/index.astro` (y su foto). |
 | Sección `{#cocteles}` | El botón «Toda la barra» lleva a `/carta/#cocteles` | Si cambias el id, el botón cae al inicio de la carta. |
 
 ---

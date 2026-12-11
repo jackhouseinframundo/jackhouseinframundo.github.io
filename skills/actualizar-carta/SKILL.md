@@ -52,7 +52,7 @@ imagen: archivo.webp                 (opcional; foto en src/assets/carta/ o enla
 ## Dependencias que no debes romper
 
 - La sección `{#cocteles}` alimenta la cinta de cócteles y la lista de los **primeros 5** en la portada (`src/pages/index.astro`).
-- Los platos firma de la portada se buscan por nombre en la lista `firmas` de `src/pages/index.astro`: Costillas del diablo, Solomito antro, Chata parrillera y Texas Chainsaw Ramen. Si renombras uno en la carta, **actualiza también su nombre en `firmas`**, o su tarjeta desaparecerá.
+- Los platos firma de la portada se buscan por nombre en la lista `firmas` de `src/pages/index.astro`: Costillas del diablo, Solomito antro y Chata parrillera (la cuadrícula se ajusta sola de 1 a 4 platos). Si renombras uno en la carta, **actualiza también su nombre en `firmas`**, o su tarjeta desaparecerá.
 - Los números romanos de las secciones y el índice de la carta se generan solos.
 
 ## Al terminar

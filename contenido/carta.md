@@ -73,10 +73,6 @@ Una carne, mozzarella, cheddar, tocino sencillo, jamón en salsa teriyaki, tomat
 ## Especiales de Lecter {#especiales}
 lema: Interpretaciones oscuras
 
-### ★ Texas Chainsaw Ramen — $55.000
-Un caldo profundo y aromático a base de jengibre, cebolla y champiñones. Fideos bañados en esta preparación, con tocino caramelizado, huevo, un toque de cilantro y maní que aporta un contraste crujiente. Intensa, ligeramente dulce y con el carácter brutalista del inframundo.
-nota: Contiene maní
-
 ### Papas Pulp Fiction — $48.000
 Papas o nachos con tocino crispy, gratinados en mozzarella, sobre una cama de pulled ribs, cubos de queso frito, guacamole y sour cream.
 

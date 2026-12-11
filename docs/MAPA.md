@@ -153,11 +153,10 @@ Archivo: **`src/pages/index.astro`**. Las secciones van en este orden de arriba 
 | | Qué | Dónde se cambia |
 |---|---|---|
 | 📝 | «La Cocina de Lecter», «Gore & Goth Kitchen», párrafo de cocción lenta | `index.astro` |
-| 📝 | **4 platos firma**: nombre, porción y precio | Se leen solos de `contenido/carta.md`. Qué platos se muestran: lista `firmas` en `index.astro` |
+| 📝 | **3 platos firma**: nombre, porción y precio (la cuadrícula se ajusta sola de 1 a 4) | Se leen solos de `contenido/carta.md`. Qué platos se muestran: lista `firmas` en `index.astro` |
 | 🖼️ | Costillas del diablo | `src/assets/fotos/plato-costillas.webp` (se encuadra hacia abajo: `pos: '50% 88%'`) |
 | 🖼️ | Solomito antro | `src/assets/fotos/plato-solomito.webp` |
 | 🖼️ | Chata parrillera | `src/assets/fotos/plato-carne.webp` |
-| 🖼️ | Texas Chainsaw Ramen (es su afiche) | `src/assets/fotos/afiche-ramen.webp` |
 | 🔗 | Botón «La carta completa» | `index.astro` |
 
 > ⚙️ Si un plato firma se renombra o se borra de `carta.md`, su tarjeta desaparece sola (no se rompe nada). Para que vuelva, el nombre en la lista `firmas` debe coincidir con el de la carta (sin el ★; mayúsculas no importan).
